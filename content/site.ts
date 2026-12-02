@@ -7,10 +7,10 @@ export const site = {
   description:
     'Abbas Ali is a designer crafting logos, brand identities, graphics, websites and apps.',
   since: '2018', // placeholder
-  location: 'Karachi, PK', // placeholder
+  location: 'Karachi, PK', // from Behance profile
   timeZone: 'Asia/Karachi', // placeholder
   socials: [
-    { label: 'Behance', href: 'https://behance.net/' },
+    { label: 'Behance', href: 'https://www.behance.net/abbasahmed16' },
     { label: 'Dribbble', href: 'https://dribbble.com/' },
     { label: 'Instagram', href: 'https://instagram.com/' },
     { label: 'LinkedIn', href: 'https://linkedin.com/' },
@@ -33,7 +33,7 @@ export const site = {
       { year: '2025', title: 'Today', body: 'Taking on a select few projects each quarter.' },
     ],
     tools: ['Figma', 'Illustrator', 'Photoshop', 'After Effects', 'Webflow', 'Next.js'],
-    clients: ['Nova Coffee', 'Orbit Bank', 'Pixel Pop', 'Lumen', 'Field Notes', 'Tidal'],
-    awards: ['Behance Featured 2024', 'Awwwards Honorable Mention 2024', 'Dribbble Popular 2023'],
+    clients: ['Logofolio', 'IT Company', 'Bubble Tea', 'Fitness Brand', 'Music Brand', 'Real Estate'],
+    awards: ['Placeholder: add awards or features', 'Placeholder: add awards or features'],
   },
 };

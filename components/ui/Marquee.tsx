@@ -24,7 +24,7 @@ export default function Marquee({ items, className, inverted, reverse, separator
     <div
       className={cn(
         'flex overflow-hidden whitespace-nowrap border-y-2 py-3 font-display text-2xl font-extrabold uppercase md:py-5 md:text-5xl',
-        inverted ? 'inverted border-cream bg-blueberry text-cream' : 'border-blueberry',
+        inverted ? 'inverted border-cream bg-blueberry text-cream' : 'border-ink',
         className,
       )}
     >

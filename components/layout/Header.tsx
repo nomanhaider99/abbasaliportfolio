@@ -32,7 +32,7 @@ export default function Header() {
       <header
         className={cn(
           'fixed inset-x-0 top-0 z-50 transition-[transform,background-color] duration-500',
-          scrolled && !open && 'border-b-2 border-blueberry bg-cream/95 backdrop-blur',
+          scrolled && !open && 'border-b-2 border-ink bg-cream/95 backdrop-blur',
           open && 'inverted text-cream',
           hidden && !open && '-translate-y-full',
         )}

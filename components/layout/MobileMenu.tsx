@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 import { useEffect } from 'react';
 import Link from 'next/link';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -32,7 +32,7 @@ export default function MobileMenu({ open, onClose }: { open: boolean; onClose: 
           animate={{ clipPath: 'inset(0 0 0% 0)' }}
           exit={{ clipPath: 'inset(0 0 100% 0)' }}
           transition={{ duration: 0.6, ease: [0.76, 0, 0.24, 1] }}
-          className="inverted fixed inset-0 z-40 flex flex-col justify-between bg-blueberry px-5 pb-8 pt-28 text-cream md:hidden"
+          className="inverted fixed inset-0 z-40 flex flex-col justify-between bg-ink px-5 pb-8 pt-28 text-cream md:hidden"
         >
           <nav aria-label="Mobile">
             <ul>

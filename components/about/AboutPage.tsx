@@ -56,8 +56,8 @@ export default function AboutPage() {
 
         <div className="mt-12 grid gap-10 md:mt-24 md:grid-cols-2 md:gap-16">
           <div className="relative [perspective:1000px]" onMouseMove={tilt} onMouseLeave={untilt}>
-            <div ref={portrait} className="relative aspect-[4/5] overflow-hidden border-2 border-blueberry [transform-style:preserve-3d]">
-              <Image src="/images/portrait.svg" alt="Portrait of Abbas Ali" fill priority sizes="(min-width:768px) 50vw, 100vw" className="object-cover" />
+            <div ref={portrait} className="relative aspect-[4/5] overflow-hidden border-2 border-ink [transform-style:preserve-3d]">
+              <Image src="/images/portrait.jpg" alt="Portrait of Abbas Ali" fill priority sizes="(min-width:768px) 50vw, 100vw" className="object-cover object-top" />
             </div>
             <div className="absolute -right-3 -top-6 md:-right-8">
               <Badge rotate={12}>Based in {site.location}</Badge>
@@ -93,7 +93,7 @@ export default function AboutPage() {
         </ol>
       </section>
 
-      <section className="inverted bg-blueberry py-16 text-cream md:py-32" aria-label="Tools and recognition">
+      <section className="inverted bg-ink py-16 text-cream md:py-32" aria-label="Tools and recognition">
         <div className="container-x grid gap-12 md:grid-cols-2 md:gap-20">
           <div>
             <h2 className="display mb-8 text-big">Tools</h2>
@@ -123,9 +123,9 @@ export default function AboutPage() {
         <h2 id="about-services" className="display mb-10 text-huge">
           Services
         </h2>
-        <ul className="border-t-2 border-blueberry">
+        <ul className="border-t-2 border-ink">
           {services.map((s, i) => (
-            <li key={s.title} className="grid gap-2 border-b-2 border-blueberry py-6 md:grid-cols-[6rem_1fr_1fr] md:py-10">
+            <li key={s.title} className="grid gap-2 border-b-2 border-ink py-6 md:grid-cols-[6rem_1fr_1fr] md:py-10">
               <span className="label">({String(i + 1).padStart(2, '0')})</span>
               <h3 className="display text-big">{s.title}</h3>
               <p className="text-lg">{s.description}</p>

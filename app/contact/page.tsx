@@ -45,7 +45,7 @@ export default function ContactPage() {
           </div>
         </div>
       </div>
-      <div className="relative rounded-[2rem] border-2 border-blueberry p-6 md:p-10">
+      <div className="relative rounded-[2rem] border-2 border-ink p-6 md:p-10">
         <MultiStepForm />
       </div>
     </section>

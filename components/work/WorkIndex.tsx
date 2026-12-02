@@ -25,7 +25,7 @@ export default function WorkIndex() {
         <h1 className="display text-mega">
           Work <sup className="label align-super">({String(projects.length).padStart(2, '0')})</sup>
         </h1>
-        <div role="group" aria-label="View" className="flex rounded-full border-2 border-blueberry p-1">
+        <div role="group" aria-label="View" className="flex rounded-full border-2 border-ink p-1">
           {(['grid', 'list'] as const).map((v) => (
             <button
               key={v}
@@ -51,9 +51,9 @@ export default function WorkIndex() {
         </div>
       ) : (
         <div ref={wrap} onMouseMove={onMove} className="relative" onMouseLeave={() => setHover(null)}>
-          <ul className="border-t-2 border-blueberry">
+          <ul className="border-t-2 border-ink">
             {projects.map((p, i) => (
-              <li key={p.slug} className="border-b-2 border-blueberry">
+              <li key={p.slug} className="border-b-2 border-ink">
                 <Link
                   href={`/work/${p.slug}`}
                   onMouseEnter={() => setHover(i)}
@@ -75,7 +75,7 @@ export default function WorkIndex() {
           <div
             ref={prev}
             aria-hidden
-            className="pointer-events-none absolute left-0 top-0 z-10 hidden h-56 w-80 overflow-hidden border-2 border-blueberry transition-opacity duration-200 md:block"
+            className="pointer-events-none absolute left-0 top-0 z-10 hidden h-56 w-80 overflow-hidden border-2 border-ink transition-opacity duration-200 md:block"
             style={{ opacity: hover === null ? 0 : 1 }}
           >
             {projects.map((p, i) => (

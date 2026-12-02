@@ -5,7 +5,7 @@ import type { Project } from '@/content/types';
 /** Big link to the next project; its cover previews on hover. */
 export default function NextProject({ project }: { project: Project }) {
   return (
-    <section className="inverted overflow-hidden bg-blueberry text-cream" aria-label="Next project">
+    <section className="inverted overflow-hidden bg-ink text-cream" aria-label="Next project">
       <Link
         href={`/work/${project.slug}`}
         data-cursor="view"
@@ -22,7 +22,7 @@ export default function NextProject({ project }: { project: Project }) {
           className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
         >
           <Image src={project.cover.src} alt="" fill sizes="100vw" className="object-cover" />
-          <div className="absolute inset-0 bg-blueberry/55" />
+          <div className="absolute inset-0 bg-ink/55" />
         </div>
       </Link>
     </section>

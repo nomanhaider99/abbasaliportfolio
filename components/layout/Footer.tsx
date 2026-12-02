@@ -48,7 +48,7 @@ export default function Footer() {
     window.__lenis ? window.__lenis.scrollTo(0, { duration: 1.4 }) : window.scrollTo({ top: 0 });
 
   return (
-    <footer ref={wrap} className="inverted overflow-hidden border-t-2 border-cream/30 bg-blueberry text-cream">
+    <footer ref={wrap} className="inverted overflow-hidden border-t-2 border-cream/20 bg-ink text-cream">
       <div className="container-x grid grid-cols-2 gap-10 py-12 md:grid-cols-4 md:py-20 [&>*]:min-w-0">
         <div className="col-span-2">
           <p className="display mb-6 text-[clamp(1.75rem,3.5vw,3.5rem)] leading-none">
@@ -85,8 +85,16 @@ export default function Footer() {
         </div>
       </div>
 
-      <div ref={mark} aria-hidden className="display select-none whitespace-nowrap text-center text-[18.5vw] leading-[0.8] tracking-tighter">
-        {site.wordmark}
+      <div ref={mark} aria-hidden className="display select-none whitespace-nowrap pt-[4vw] text-center text-blueberry text-[18.5vw] leading-[0.8] tracking-tighter">
+        {site.wordmark.split('').map((c, i) => (
+          <span
+            key={i}
+            className="inline-block whitespace-pre transition-transform duration-300 ease-out hover:-translate-y-[6vw] hover:rotate-6"
+            style={{ pointerEvents: 'auto' }}
+          >
+            {c}
+          </span>
+        ))}
       </div>
 
       <div className="container-x flex flex-wrap items-center justify-between gap-4 border-t-2 border-cream/30 py-5 font-mono text-xs uppercase md:text-sm">

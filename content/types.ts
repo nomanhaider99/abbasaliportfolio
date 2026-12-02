@@ -1,7 +1,10 @@
-export type Img = { src: string; alt: string };
+/** `w`/`h` (intrinsic pixels) let the frame match the artwork's own ratio so nothing is cropped. */
+export type Img = { src: string; alt: string; w?: number; h?: number };
 
 export type Block =
   | { type: 'full'; image: Img }
+  /** Full-page website screenshot: shown at natural ratio, centred, narrower than the page. */
+  | { type: 'long'; image: Img }
   | { type: 'two-col'; images: [Img, Img] }
   | { type: 'three-col'; images: [Img, Img, Img] }
   | { type: 'video'; src: string; poster?: string }
@@ -23,6 +26,7 @@ export type Project = {
   featured: boolean;
 };
 
-export type Testimonial = { quote: string; name: string; role: string; avatar: string };
+export type Testimonial = { quote: string; name: string; role: string };
 export type FAQ = { q: string; a: string };
+/** `image` is an animated GIF that plays on the right of the service card. */
 export type Service = { title: string; description: string; image: string };

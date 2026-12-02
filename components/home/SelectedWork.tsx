@@ -36,7 +36,7 @@ export default function SelectedWork() {
             </div>
           ))}
         </div>
-        <div className="absolute inset-0 bg-blueberry/70" aria-hidden />
+        <div className="absolute inset-0 bg-ink/70" aria-hidden />
         <div className="inverted relative z-10 flex flex-col items-center gap-6 px-6 py-16 text-center text-cream md:py-28">
           <p className="display max-w-3xl text-[clamp(1.75rem,4.5vw,4.5rem)] leading-[0.95]">
             We could keep going, but there&apos;s a whole page for that.

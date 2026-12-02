@@ -23,7 +23,7 @@ function Chip({ active, children, onClick }: { active: boolean; children: React.
       aria-pressed={active}
       onClick={onClick}
       className={cn(
-        'rounded-full border-2 border-blueberry px-5 py-2.5 font-display text-base font-bold uppercase transition-colors md:text-lg',
+        'rounded-full border-2 border-ink px-5 py-2.5 font-display text-base font-bold uppercase transition-colors md:text-lg',
         active ? 'bg-blueberry text-cream' : 'hover:bg-blueberry/10',
       )}
     >
@@ -33,7 +33,7 @@ function Chip({ active, children, onClick }: { active: boolean; children: React.
 }
 
 const inputCls =
-  'w-full border-0 border-b-2 border-blueberry bg-transparent py-3 font-display text-2xl font-bold placeholder:text-blueberry/40 focus:outline-none focus:border-b-4 md:text-3xl';
+  'w-full border-0 border-b-2 border-ink bg-transparent py-3 font-display text-2xl font-bold placeholder:text-blueberry/40 focus:outline-none focus:border-b-4 md:text-3xl';
 
 export default function MultiStepForm() {
   const [step, setStep] = useState(0);
@@ -269,7 +269,7 @@ export default function MultiStepForm() {
             )}
 
             {step === 4 && (
-              <dl className="divide-y-2 divide-blueberry/20 border-y-2 border-blueberry/20">
+              <dl className="divide-y-2 divide-ink/20 border-y-2 border-ink/20">
                 {[
                   ['Name', v.name],
                   ['Email', v.email],
@@ -291,7 +291,7 @@ export default function MultiStepForm() {
       </div>
 
       {serverError && (
-        <p role="alert" className="label mt-4 rounded-xl border-2 border-blueberry p-3">
+        <p role="alert" className="label mt-4 rounded-xl border-2 border-ink p-3">
           {serverError}
         </p>
       )}

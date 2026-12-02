@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 import { useEffect, useState, useSyncExternalStore } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { site } from '@/content/site';
@@ -83,7 +83,7 @@ export default function Preloader() {
           key="preloader"
           role="status"
           aria-label="Loading"
-          className="inverted fixed inset-0 z-[200] flex flex-col justify-between bg-blueberry p-5 text-cream md:p-10"
+          className="inverted fixed inset-0 z-[200] flex flex-col justify-between bg-ink p-5 text-cream md:p-10"
           exit={{ y: '-100%' }}
           transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1] }}
         >

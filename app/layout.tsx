@@ -1,22 +1,17 @@
 import type { Metadata, Viewport } from 'next';
-import { Bricolage_Grotesque, Plus_Jakarta_Sans, JetBrains_Mono } from 'next/font/google';
+import { Plus_Jakarta_Sans, JetBrains_Mono, Inter_Tight } from 'next/font/google';
 import './globals.css';
 import { site } from '@/content/site';
 import SmoothScroll from '@/components/layout/SmoothScroll';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import Cursor from '@/components/layout/Cursor';
+import ScrollProgress from '@/components/layout/ScrollProgress';
 import Preloader from '@/components/layout/Preloader';
 import PageTransition from '@/components/layout/PageTransition';
 
-// NOTE: Plan calls for Clash Display / Cabinet Grotesk (Fontshare, self-hosted).
-// Bricolage Grotesque is a stand-in loaded via next/font; swap with next/font/local when files are added.
-const display = Bricolage_Grotesque({
-  subsets: ['latin'],
-  weight: ['700', '800'],
-  variable: '--font-display',
-  display: 'swap',
-});
+// Headings: Inter Tight. Paragraphs: Plus Jakarta Sans.
+const display = Inter_Tight({ subsets: ['latin'], variable: '--font-display', display: 'swap' });
 const body = Plus_Jakarta_Sans({ subsets: ['latin'], variable: '--font-body', display: 'swap' });
 const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono', display: 'swap' });
 
@@ -63,6 +58,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Preloader />
         <SmoothScroll>
           <Cursor />
+          <ScrollProgress />
           <Header />
           <PageTransition>
             <main id="main">{children}</main>

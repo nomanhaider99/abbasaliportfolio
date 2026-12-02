@@ -1,89 +1,140 @@
 'use client';
-import { useState } from 'react';
-import Image from 'next/image';
-import { AnimatePresence, motion } from 'framer-motion';
+import { useRef } from 'react';
+import { gsap, ScrollTrigger } from '@/lib/gsap';
+import { useGSAP } from '@/lib/useGSAP';
+import { prefersReducedMotion, cn } from '@/lib/utils';
 import { testimonials } from '@/content/testimonials';
+import type { Testimonial } from '@/content/types';
+import { Star, Sparkle } from '@/components/ui/Doodles';
+import Marked from '@/components/ui/ScribbleDraw';
 
-/** One big rounded blueberry card; swipe or use arrows to cycle quotes. */
-export default function Testimonials() {
-  const [idx, setIdx] = useState(0);
-  const [dir, setDir] = useState(1);
-  const n = testimonials.length;
-  const go = (d: number) => {
-    setDir(d);
-    setIdx((i) => (i + d + n) % n);
-  };
-  const t = testimonials[idx];
+const skins = [
+  { card: 'bg-blueberry text-cream', chip: 'bg-cream text-blueberry', star: 'text-cream' },
+  { card: 'bg-ink text-cream', chip: 'bg-blueberry text-cream', star: 'text-blueberry' },
+  { card: 'border-2 border-ink bg-cream text-ink', chip: 'bg-ink text-cream', star: 'text-blueberry' },
+];
+const initials = (name: string) =>
+  name
+    .split(' ')
+    .map((w) => w[0])
+    .join('')
+    .slice(0, 2);
+
+function Card({ t, i }: { t: Testimonial; i: number }) {
+  const skin = skins[i % skins.length];
+  const tilt = [-2.5, 1.5, -1, 2.5][i % 4];
+  return (
+    <figure
+      className={cn(
+        'group/card relative mx-3 flex w-[20rem] shrink-0 flex-col justify-between gap-8 rounded-[2rem] p-7 transition-transform duration-500 ease-out [transform:rotate(var(--r))] hover:z-10 hover:[transform:rotate(0deg)_translateY(-0.75rem)_scale(1.04)] md:w-[26rem] md:p-9',
+        skin.card,
+      )}
+      style={{ '--r': `${tilt}deg` } as React.CSSProperties}
+    >
+      {/* speech-bubble tail */}
+      <span aria-hidden className={cn('absolute -bottom-2 left-10 h-5 w-5 rotate-45', skin.card.split(' ')[0], skin.card.includes('border') && 'border-b-2 border-r-2 border-ink')} />
+      <div>
+        <div className={cn('mb-5 flex gap-1', skin.star)} aria-label="5 out of 5 stars" role="img">
+          {Array.from({ length: 5 }).map((_, k) => (
+            <Star key={k} className="h-5 w-5 transition-transform duration-500 group-hover/card:rotate-[72deg]" />
+          ))}
+        </div>
+        <blockquote className="font-display text-xl font-bold leading-snug md:text-2xl">“{t.quote}”</blockquote>
+      </div>
+      <figcaption className="flex items-center gap-3">
+        <span
+          aria-hidden
+          className={cn('flex h-12 w-12 shrink-0 items-center justify-center rounded-full font-display text-lg font-extrabold', skin.chip)}
+        >
+          {initials(t.name)}
+        </span>
+        <span className="min-w-0">
+          <span className="block truncate font-display text-base font-extrabold uppercase md:text-lg">{t.name}</span>
+          <span className="block truncate font-mono text-xs uppercase opacity-80">{t.role}</span>
+        </span>
+      </figcaption>
+    </figure>
+  );
+}
+
+/** One looping row. Speeds up with scroll, reverses with scroll direction, pauses on hover. */
+function Row({ items, reverse, offset = 0 }: { items: Testimonial[]; reverse?: boolean; offset?: number }) {
+  const root = useRef<HTMLDivElement>(null);
+  const track = useRef<HTMLDivElement>(null);
+  const tween = useRef<gsap.core.Tween | null>(null);
+
+  useGSAP(() => {
+    if (prefersReducedMotion() || !track.current) return;
+    const base = reverse ? -1 : 1;
+    tween.current = gsap.fromTo(
+      track.current,
+      { xPercent: base === 1 ? 0 : -50 },
+      { xPercent: base === 1 ? -50 : 0, duration: 55, ease: 'none', repeat: -1 },
+    );
+    let idle: ReturnType<typeof setTimeout>;
+    ScrollTrigger.create({
+      onUpdate: (self) => {
+        if (root.current?.matches(':hover')) return;
+        const boost = 1 + Math.min(Math.abs(self.getVelocity()) / 400, 4);
+        gsap.to(tween.current, { timeScale: self.direction * boost, duration: 0.25, overwrite: true });
+        clearTimeout(idle);
+        idle = setTimeout(() => gsap.to(tween.current, { timeScale: self.direction, duration: 0.8, overwrite: true }), 120);
+      },
+    });
+    return () => clearTimeout(idle);
+  }, root);
+
+  const pause = (to: number) => tween.current && gsap.to(tween.current, { timeScale: to, duration: 0.5, overwrite: true });
 
   return (
-    <section className="container-x py-16 md:py-32" aria-labelledby="testimonials">
-      <div className="mb-10 text-center md:mb-16">
+    <div
+      ref={root}
+      onMouseEnter={() => pause(0)}
+      onMouseLeave={() => pause(1)}
+      className="flex overflow-hidden py-6"
+      style={{ marginLeft: offset }}
+    >
+      <div ref={track} className="flex will-change-transform">
+        {[0, 1].map((copy) => (
+          <div key={copy} className="flex shrink-0" aria-hidden={copy === 1}>
+            {items.map((t, i) => (
+              <Card key={`${copy}-${i}`} t={t} i={i + (reverse ? 1 : 0)} />
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export default function Testimonials() {
+  const half = Math.ceil(testimonials.length / 2);
+  const top = testimonials.slice(0, half);
+  const bottom = testimonials.slice(half);
+
+  return (
+    <section className="relative overflow-hidden py-16 md:py-32" aria-labelledby="testimonials">
+      <div aria-hidden className="pointer-events-none absolute left-[6%] top-16 hidden text-blueberry md:block">
+        <Star className="h-16 w-16 animate-spin-slow" />
+      </div>
+      <div aria-hidden className="pointer-events-none absolute right-[8%] top-28 hidden text-ink md:block">
+        <Sparkle className="h-12 w-12" />
+      </div>
+
+      <div className="container-x mb-8 text-center md:mb-14">
         <p className="label mb-4">(Testimonials)</p>
         <h2 id="testimonials" className="display text-[clamp(2.5rem,7vw,8rem)] leading-[0.9]">
           Apparently,
           <br />
-          they like us
+          they <Marked variant="circle" markClassName="text-blueberry">like</Marked> us
         </h2>
+        <p className="mt-6 font-mono text-xs font-bold uppercase md:text-sm">
+          <span className="text-blueberry">★★★★★</span> 5.0 average · hover to pause
+        </p>
       </div>
 
-      <div className="inverted relative overflow-hidden rounded-[2rem] bg-blueberry text-cream md:rounded-[3rem]">
-        <div className="grid min-h-[30rem] md:min-h-[34rem]">
-          <AnimatePresence mode="wait" custom={dir} initial={false}>
-            <motion.figure
-              key={idx}
-              custom={dir}
-              drag="x"
-              dragConstraints={{ left: 0, right: 0 }}
-              dragElastic={0.2}
-              onDragEnd={(_, info) => {
-                if (info.offset.x < -80) go(1);
-                else if (info.offset.x > 80) go(-1);
-              }}
-              initial={{ x: dir * 80, opacity: 0 }}
-              animate={{ x: 0, opacity: 1 }}
-              exit={{ x: dir * -80, opacity: 0 }}
-              transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-              data-cursor="drag"
-              className="flex cursor-grab flex-col items-center justify-center gap-8 px-6 py-16 text-center md:px-24 md:py-24"
-            >
-              <Image
-                src={t.avatar}
-                alt={`Portrait of ${t.name}`}
-                width={96}
-                height={96}
-                draggable={false}
-                className="h-20 w-20 rounded-full border-2 border-cream object-cover md:h-24 md:w-24"
-              />
-              <blockquote className="display max-w-4xl text-[clamp(1.5rem,3.6vw,3.75rem)] leading-[1.05]">
-                “{t.quote}”
-              </blockquote>
-              <figcaption>
-                <p className="font-display text-lg font-bold uppercase md:text-2xl">{t.name}</p>
-                <p className="label opacity-70">{t.role}</p>
-              </figcaption>
-            </motion.figure>
-          </AnimatePresence>
-        </div>
-
-        <div className="absolute inset-x-5 bottom-5 flex items-center justify-between md:inset-x-10 md:bottom-8">
-          <span className="label" aria-live="polite">
-            {String(idx + 1).padStart(2, '0')} / {String(n).padStart(2, '0')}
-          </span>
-          <div className="flex gap-3">
-            {[-1, 1].map((d) => (
-              <button
-                key={d}
-                type="button"
-                aria-label={d < 0 ? 'Previous testimonial' : 'Next testimonial'}
-                onClick={() => go(d)}
-                className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-cream text-lg transition-colors hover:bg-cream hover:text-blueberry md:h-14 md:w-14"
-              >
-                {d < 0 ? '←' : '→'}
-              </button>
-            ))}
-          </div>
-        </div>
-      </div>
+      <Row items={top} />
+      <Row items={bottom.length ? bottom : top} reverse offset={-120} />
     </section>
   );
 }

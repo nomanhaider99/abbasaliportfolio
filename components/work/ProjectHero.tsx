@@ -50,7 +50,7 @@ export default function ProjectHero({ project }: { project: Project }) {
 
   return (
     <header ref={root}>
-      <div ref={cover} className="relative h-[85svh] overflow-hidden border-b-2 border-blueberry md:h-[100svh]">
+      <div ref={cover} className="relative h-[85svh] overflow-hidden border-b-2 border-ink md:h-[100svh]">
         <div ref={img} className="absolute inset-x-0 -top-[8%] h-[116%]">
           <Image src={project.cover.src} alt={project.cover.alt} fill priority sizes="100vw" className="object-cover" />
         </div>
@@ -59,7 +59,7 @@ export default function ProjectHero({ project }: { project: Project }) {
         <h1 className="display text-mega">
           <SplitText text={project.title} by="word" onScroll={false} delay={0.5} />
         </h1>
-        <dl className="mt-8 grid grid-cols-2 gap-6 border-t-2 border-blueberry pt-6 md:mt-14 md:grid-cols-4">
+        <dl className="mt-8 grid grid-cols-2 gap-6 border-t-2 border-ink pt-6 md:mt-14 md:grid-cols-4">
           {meta.map(([k, v]) => (
             <div key={k}>
               <dt className="label opacity-60">({k})</dt>

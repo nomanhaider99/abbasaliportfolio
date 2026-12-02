@@ -9,9 +9,11 @@ const config: Config = {
         // `blueberry` = primary brand colour (orange-red).
         cream: '#FFFFFF',
         blueberry: '#FC3F1A',
+        // Third palette colour: black, used for text and the big dark sections.
+        ink: '#0A0A0A',
       },
       fontFamily: {
-        display: ['var(--font-display)', 'Impact', 'sans-serif'],
+        display: ['var(--font-display)', 'Arial', 'sans-serif'],
         body: ['var(--font-body)', 'system-ui', 'sans-serif'],
         mono: ['var(--font-mono)', 'ui-monospace', 'monospace'],
       },

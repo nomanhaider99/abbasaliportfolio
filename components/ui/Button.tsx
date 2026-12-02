@@ -14,7 +14,7 @@ type Props = {
 };
 
 const variants = {
-  outline: 'bg-transparent text-blueberry hover:bg-blueberry hover:text-cream',
+  outline: 'bg-transparent text-ink hover:border-blueberry hover:bg-blueberry hover:text-cream',
   solid: 'bg-blueberry text-cream hover:bg-transparent hover:text-blueberry',
   invert: 'border-cream bg-transparent text-cream hover:bg-cream hover:text-blueberry',
   'invert-solid': 'border-cream bg-cream text-blueberry hover:bg-transparent hover:text-cream',

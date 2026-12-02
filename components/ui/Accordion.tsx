@@ -17,11 +17,11 @@ export default function Accordion({
   const [open, setOpen] = useState<number | null>(0);
   const id = useId();
   return (
-    <div className={cn('border-t-2 border-blueberry', className)}>
+    <div className={cn('border-t-2 border-ink', className)}>
       {items.map((it, i) => {
         const isOpen = open === i;
         return (
-          <div key={it.q} className="border-b-2 border-blueberry">
+          <div key={it.q} className="border-b-2 border-ink">
             <h3>
               <button
                 type="button"
@@ -43,7 +43,7 @@ export default function Accordion({
                   animate={{ rotate: isOpen ? 45 : 0 }}
                   transition={{ duration: 0.3 }}
                   className={cn(
-                    'flex shrink-0 items-center justify-center rounded-full border-2 border-blueberry leading-none',
+                    'flex shrink-0 items-center justify-center rounded-full border-2 border-ink leading-none',
                     compact ? 'h-9 w-9 text-xl' : 'h-10 w-10 text-2xl md:h-14 md:w-14 md:text-4xl',
                   )}
                 >

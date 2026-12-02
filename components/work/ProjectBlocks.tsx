@@ -32,8 +32,20 @@ function Reveal({ img, className, sizes = '100vw' }: { img: Img; className?: str
       },
     );
   }, frame);
+  // Artwork with known dimensions keeps its own ratio: no cropping, no inner parallax.
+  if (img.w && img.h) {
+    return (
+      <div
+        ref={frame}
+        className={cn('relative overflow-hidden rounded-2xl', className)}
+        style={{ aspectRatio: `${img.w} / ${img.h}` }}
+      >
+        <Image src={img.src} alt={img.alt} fill sizes={sizes} className="object-cover" />
+      </div>
+    );
+  }
   return (
-    <div ref={frame} className={cn('relative overflow-hidden border-2 border-blueberry', className)}>
+    <div ref={frame} className={cn('relative overflow-hidden border-2 border-ink', className)}>
       <div ref={inner} className="absolute inset-x-0 -top-[7%] h-[114%]">
         <Image src={img.src} alt={img.alt} fill sizes={sizes} className="object-cover" />
       </div>
@@ -64,6 +76,8 @@ function BlockView({ b }: { b: Block }) {
   switch (b.type) {
     case 'full':
       return <Reveal img={b.image} className="aspect-[16/10]" />;
+    case 'long':
+      return <Reveal img={b.image} className="mx-auto w-full max-w-4xl" sizes="(min-width:1024px) 56rem, 100vw" />;
     case 'two-col':
       return (
         <div className="grid gap-5 md:grid-cols-2 md:gap-8">
@@ -89,7 +103,7 @@ function BlockView({ b }: { b: Block }) {
             controls
             playsInline
             preload="metadata"
-            className="aspect-video w-full border-2 border-blueberry object-cover"
+            className="aspect-video w-full border-2 border-ink object-cover"
           />
         </Fade>
       );
@@ -109,7 +123,7 @@ function BlockView({ b }: { b: Block }) {
       );
     case 'color-palette':
       return (
-        <Fade className="grid grid-cols-1 gap-0 border-2 border-blueberry md:grid-cols-3">
+        <Fade className="grid grid-cols-1 gap-0 border-2 border-ink md:grid-cols-3">
           {b.colors.map((c) => (
             <div
               key={c.hex}
@@ -127,7 +141,7 @@ function BlockView({ b }: { b: Block }) {
     case 'mockup-on-color':
       return (
         <div
-          className="flex items-center justify-center border-2 border-blueberry p-8 md:p-24"
+          className="flex items-center justify-center border-2 border-ink p-8 md:p-24"
           style={{ background: b.color }}
         >
           <Reveal img={b.image} className="aspect-[4/5] w-full max-w-md shadow-none" sizes="(min-width:768px) 28rem, 90vw" />

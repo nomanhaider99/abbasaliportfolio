@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 import { useEffect, useRef, useState } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import { motion, useAnimationControls } from 'framer-motion';
@@ -68,7 +68,7 @@ export default function PageTransition({ children }: { children: React.ReactNode
         aria-hidden
         animate={controls}
         initial={{ y: '100%' }}
-        className="inverted pointer-events-none fixed inset-0 z-[180] flex items-center justify-center bg-blueberry"
+        className="inverted pointer-events-none fixed inset-0 z-[180] flex items-center justify-center bg-ink"
       >
         <span className="display text-[clamp(3rem,12vw,12rem)] leading-none text-cream">{label}</span>
       </motion.div>
