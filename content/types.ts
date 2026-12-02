@@ -24,6 +24,17 @@ export type Project = {
   intro: string;
   blocks: Block[];
   featured: boolean;
+  /** Short industry label shown under the title on cards, e.g. "Health & Wellness". */
+  category?: string;
+  /** Image used on project cards (grid and home). Falls back to the cover, which stays the page hero. */
+  card?: string;
+  /** Round brand mark used on cards. Falls back to the cover. */
+  icon?: string;
+  /** Case-study copy shown on the project page: headed sections of paragraphs. */
+  story?: { heading: string; paragraphs: string[] }[];
+  /** Skill chips shown under the story. Falls back to `services`. */
+  tags?: string[];
+  seo?: { title: string; description: string };
 };
 
 export type Testimonial = { quote: string; name: string; role: string };

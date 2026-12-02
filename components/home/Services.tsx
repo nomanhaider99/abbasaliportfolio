@@ -36,9 +36,8 @@ export default function Services() {
       const next = cards[i + 1];
       if (!next) return;
       gsap.to(card.querySelector('[data-inner]'), {
-        scale: 0.92,
-        yPercent: -3,
-        filter: 'brightness(0.75)',
+        scale: 0.94,
+        yPercent: -2,
         ease: 'none',
         scrollTrigger: { trigger: next, start: 'top 85%', end: 'top 20%', scrub: true },
       });
@@ -47,12 +46,12 @@ export default function Services() {
     // Contents rise in, big numbers count up as the card lands.
     cards.forEach((card) => {
       gsap.from(card.querySelectorAll('[data-rise]'), {
-        y: 50,
+        y: 24,
         opacity: 0,
-        duration: 0.9,
-        stagger: 0.1,
+        duration: 0.6,
+        stagger: 0.06,
         ease: 'power3.out',
-        scrollTrigger: { trigger: card, start: 'top 75%', once: true },
+        scrollTrigger: { trigger: card, start: 'top 99%', once: true },
       });
       gsap.from(card.querySelectorAll('[data-chip]'), {
         scale: 0,
@@ -60,7 +59,7 @@ export default function Services() {
         duration: 0.6,
         stagger: 0.08,
         ease: 'back.out(2)',
-        scrollTrigger: { trigger: card, start: 'top 65%', once: true },
+        scrollTrigger: { trigger: card, start: 'top 99%', once: true },
       });
     });
 

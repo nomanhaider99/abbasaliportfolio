@@ -18,7 +18,8 @@ function altImage(project: Project): { src: string; alt: string } {
         : b.type === 'two-col' || b.type === 'three-col'
           ? b.images
           : [];
-    const hit = list.find((im) => im.src !== project.cover.src);
+    // skip the cover itself and very wide banners (they crop badly inside the round lens)
+    const hit = list.find((im) => im.src !== (project.card ?? project.cover.src) &&!(im.w && im.h && im.w / im.h > 2.2));
     if (hit) return hit;
   }
   return project.cover;
@@ -106,7 +107,7 @@ export default function ProjectCard({ project, className, aspect = 'aspect-squar
         className={cn('relative overflow-hidden rounded-2xl', aspect)}
       >
         <Image
-          src={project.cover.src}
+          src={project.card ?? project.cover.src}
           alt={project.cover.alt}
           fill
           priority={priority}
@@ -119,14 +120,14 @@ export default function ProjectCard({ project, className, aspect = 'aspect-squar
       </div>
 
       <div className="mt-3 flex items-center gap-3 md:mt-4" data-meta>
-        <span className="relative h-10 w-10 shrink-0 overflow-hidden rounded-full border-2 border-ink md:h-12 md:w-12">
-          <Image src={project.cover.src} alt="" fill sizes="48px" className="object-cover" />
+        <span className="relative h-10 w-10 shrink-0 overflow-hidden rounded-full md:h-12 md:w-12">
+          <Image src={project.icon ?? project.cover.src} alt="" fill sizes="48px" className="object-cover" />
         </span>
         <div className="min-w-0 flex-1">
           <h3 className="font-display text-base font-extrabold uppercase leading-tight md:text-xl">
             {project.title}
           </h3>
-          <p className="label truncate">{project.services.slice(0, 2).join(' & ')}</p>
+          <p className="label truncate">{project.category ?? project.services.slice(0, 2).join(' & ')}</p>
         </div>
         <span
           aria-hidden

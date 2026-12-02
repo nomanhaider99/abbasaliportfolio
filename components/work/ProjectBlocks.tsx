@@ -80,7 +80,7 @@ function BlockView({ b }: { b: Block }) {
       return <Reveal img={b.image} className="mx-auto w-full max-w-4xl" sizes="(min-width:1024px) 56rem, 100vw" />;
     case 'two-col':
       return (
-        <div className="grid gap-5 md:grid-cols-2 md:gap-8">
+        <div className="grid gap-3 md:grid-cols-2 md:gap-4">
           {b.images.map((im, i) => (
             <Reveal key={i} img={im} className="aspect-[4/3]" sizes="(min-width:768px) 50vw, 100vw" />
           ))}
@@ -88,7 +88,7 @@ function BlockView({ b }: { b: Block }) {
       );
     case 'three-col':
       return (
-        <div className="grid gap-5 md:grid-cols-3 md:gap-8">
+        <div className="grid gap-3 md:grid-cols-3 md:gap-4">
           {b.images.map((im, i) => (
             <Reveal key={i} img={im} className="aspect-[4/5]" sizes="(min-width:768px) 33vw, 100vw" />
           ))}
@@ -158,7 +158,7 @@ function lum(hex: string) {
 
 export default function ProjectBlocks({ blocks }: { blocks: Block[] }) {
   return (
-    <div className="container-x space-y-12 py-12 md:space-y-28 md:py-24">
+    <div className="container-x space-y-3 pb-12 md:space-y-4 md:pb-24">
       {blocks.map((b, i) => (
         <BlockView key={i} b={b} />
       ))}

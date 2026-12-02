@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Plus_Jakarta_Sans, JetBrains_Mono, Inter_Tight } from 'next/font/google';
+import { Plus_Jakarta_Sans, PT_Sans_Narrow, Inter_Tight } from 'next/font/google';
 import './globals.css';
 import { site } from '@/content/site';
 import SmoothScroll from '@/components/layout/SmoothScroll';
@@ -13,7 +13,8 @@ import PageTransition from '@/components/layout/PageTransition';
 // Headings: Inter Tight. Paragraphs: Plus Jakarta Sans.
 const display = Inter_Tight({ subsets: ['latin'], variable: '--font-display', display: 'swap' });
 const body = Plus_Jakarta_Sans({ subsets: ['latin'], variable: '--font-body', display: 'swap' });
-const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono', display: 'swap' });
+// Labels, tags and small caps text. Kept on the --font-mono variable so existing `font-mono` classes pick it up.
+const mono = PT_Sans_Narrow({ subsets: ['latin'], weight: ['400', '700'], variable: '--font-mono', display: 'swap' });
 
 export const viewport: Viewport = { themeColor: '#FFFFFF' };
 

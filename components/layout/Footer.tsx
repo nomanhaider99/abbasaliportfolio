@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { gsap } from '@/lib/gsap';
 import { prefersReducedMotion } from '@/lib/utils';
 import { site } from '@/content/site';
+import Button from '@/components/ui/Button';
 
 function LocalTime() {
   const [t, setT] = useState('');
@@ -102,13 +103,9 @@ export default function Footer() {
         <span>
           {site.location} · <LocalTime />
         </span>
-        <button
-          type="button"
-          onClick={toTop}
-          className="rounded-full border-2 border-cream px-4 py-2 transition-colors hover:bg-cream hover:text-blueberry"
-        >
+        <Button variant="invert" onClick={toTop} className="px-4 py-2 text-sm md:px-5 md:py-2 md:text-sm">
           Back to top ↑
-        </button>
+        </Button>
       </div>
     </footer>
   );

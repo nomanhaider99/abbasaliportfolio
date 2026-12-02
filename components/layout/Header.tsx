@@ -4,6 +4,10 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { site } from '@/content/site';
 import MobileMenu from './MobileMenu';
+import Button from '@/components/ui/Button';
+
+// Vertical zig-zag (up, down, up, down...) travelling left to right across the pill.
+const ZIGZAG = Array.from({ length: 16 }, (_, i) => `${i === 0 ? 'M' : 'L'} ${-6 + i * 7.5} ${i % 2 ? 44 : -4}`).join(' ');
 import { cn } from '@/lib/utils';
 
 /** Slim three-part header: nav left, wordmark centre, CTA right. */
@@ -38,20 +42,43 @@ export default function Header() {
         )}
       >
         <div className="container-x grid h-16 grid-cols-[1fr_auto_1fr] items-center md:h-20">
-          <nav aria-label="Primary" className="hidden items-center gap-6 md:flex">
-            {site.nav.map((n) => (
-              <Link
-                key={n.href}
-                href={n.href}
-                aria-current={pathname.startsWith(n.href) ? 'page' : undefined}
-                className={cn(
-                  'font-mono text-xs uppercase underline-offset-8 hover:underline',
-                  pathname.startsWith(n.href) && 'underline',
-                )}
-              >
-                {n.label}
-              </Link>
-            ))}
+          <nav aria-label="Primary" className="hidden items-center gap-2 md:flex">
+            {site.nav.map((n) => {
+              const current = pathname.startsWith(n.href);
+              return (
+                <Link
+                  key={n.href}
+                  href={n.href}
+                  aria-current={current ? 'page' : undefined}
+                  className={cn(
+                    'group/nav relative inline-flex items-center overflow-hidden rounded-full bg-ink/[0.06] px-5 py-2 font-display text-sm font-bold transition-colors duration-500 hover:text-cream hover:delay-[900ms]',
+                    current && 'ring-2 ring-blueberry',
+                  )}
+                >
+                  {/* Pencil-style up-and-down zig-zag, drawn slowly left to right until the pill is filled */}
+                  <svg
+                    aria-hidden
+                    viewBox="0 0 100 40"
+                    preserveAspectRatio="none"
+                    className="pointer-events-none absolute inset-0 h-full w-full"
+                  >
+                    <path
+                      d={ZIGZAG}
+                      pathLength={1}
+                      fill="none"
+                      stroke="#FC3F1A"
+                      strokeWidth="15"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      vectorEffect="non-scaling-stroke"
+                      strokeDasharray={1}
+                      className="[stroke-dashoffset:1] transition-[stroke-dashoffset] duration-500 ease-in-out group-hover/nav:duration-[1500ms] group-hover/nav:[stroke-dashoffset:0]"
+                    />
+                  </svg>
+                  <span className="relative">{n.label}</span>
+                </Link>
+              );
+            })}
           </nav>
           <button
             type="button"
@@ -71,17 +98,14 @@ export default function Header() {
             abbas ali.
           </Link>
 
-          <Link
+          <Button
             href="/contact"
-            className={cn(
-              'pill justify-self-end px-4 py-1.5 text-xs md:px-6 md:py-2.5 md:text-sm',
-              open
-                ? 'border-cream bg-cream text-blueberry'
-                : 'bg-blueberry text-cream hover:bg-cream hover:text-blueberry',
-            )}
+            variant={open ? 'invert-solid' : 'solid'}
+            arrow="up-right"
+            className="justify-self-end px-4 py-1.5 text-xs md:px-6 md:py-2.5 md:text-sm"
           >
             Let&apos;s Talk
-          </Link>
+          </Button>
         </div>
       </header>
       <MobileMenu open={open} onClose={() => setOpen(false)} />

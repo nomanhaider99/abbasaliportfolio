@@ -29,7 +29,70 @@ function sheet(slug: string, count: number, label: string): Block[] {
   return blocks;
 }
 
+/** ZYLA artwork: `w`/`h` are the exported JPEG sizes so each frame keeps its own ratio. */
+const z = (n: number, w: number, h: number, alt: string): Img => ({
+  src: `/work/zyla/${String(n).padStart(2, '0')}.jpg`,
+  alt,
+  w,
+  h,
+});
+
 export const projects: Project[] = [
+  {
+    slug: 'zyla-gummy-supplement-branding',
+    title: 'ZYLA',
+    category: 'Health & Wellness',
+    client: 'ZYLA',
+    year: '2026',
+    role: 'Brand identity and packaging',
+    services: ['Brand Identity', 'Packaging Design', 'Icon Design', 'Art Direction'],
+    tags: ['Brand Identity', 'Packaging Design', 'Icon Design', 'Art Direction'],
+    featured: true,
+    icon: '/work/zyla/icon.png',
+    card: '/work/zyla/04.jpg',
+    seo: {
+      title: 'ZYLA | Gummy Supplement Branding & Packaging Design',
+      description:
+        'Explore ZYLA’s gummy supplement branding, with colour-coded packaging and distinct icons across six formulas, plus campaign and e-commerce visuals.',
+    },
+    intro:
+      'Colour-coded branding and packaging for six functional gummy supplements: Focus, Glow, Sport, Chill, Sleep and Energy.',
+    cover: { src: '/work/zyla/01.jpg', alt: 'ZYLA supplement canisters floating against a blue sky' },
+    story: [
+      {
+        heading: 'The Context',
+        paragraphs: [
+          'ZYLA is a wellness brand with six functional gummy supplements built around everyday routines. The branding challenge was to give Focus, Glow, Sport, Chill, Sleep and Energy distinct personalities while making them recognisable as part of the same range.',
+          'The visual identity needed to feel playful and approachable for a younger audience, with packaging that made each formula easy to identify at a glance.',
+        ],
+      },
+      {
+        heading: 'The Solution',
+        paragraphs: [
+          'A geometric wordmark and a consistent label layout anchor ZYLA’s supplement packaging design. Each formula has its own colour and icon, from the lime-green lightning bolt for Energy to the crescent moon for Sleep. The same visual cues carry from the cylindrical canisters to the individual gummy wrappers.',
+          'The identity extends to social content, outdoor campaign mockups, an e-commerce concept and branded merchandise. Lifestyle imagery puts each product in a familiar setting, from Sport on the court to Sleep beside the bed.',
+        ],
+      },
+    ],
+    blocks: [
+      { type: 'full', image: z(2, 1800, 579, 'ZYLA wordmark') },
+      { type: 'full', image: z(3, 1800, 944, 'A brighter, healthier you: ZYLA campaign headline') },
+      { type: 'two-col', images: [z(4, 1768, 2035, 'ZYLA Glow canister held up to the sky'), z(5, 1768, 2035, 'Gummy and ZYLA stickers')] },
+      { type: 'full', image: z(6, 1800, 995, 'ZYLA Sport gummies on a tennis court') },
+      { type: 'full', image: z(7, 1800, 903, 'The six ZYLA canisters in a row') },
+      { type: 'two-col', images: [z(8, 1800, 2069, 'ZYLA Chill canister under a gold cloche'), z(9, 1686, 2076, 'ZYLA Chill canister balanced on a head')] },
+      { type: 'full', image: z(10, 1800, 1000, 'Hoodie lifestyle shot with the ZYLA range') },
+      { type: 'full', image: z(11, 1800, 1055, 'ZYLA outdoor campaign mockup') },
+      { type: 'full', image: z(12, 1800, 1001, 'ZYLA social content') },
+      { type: 'two-col', images: [z(13, 1704, 1989, 'Silk pillow lifestyle shot'), z(14, 1734, 1989, 'ZYLA Sleep canister beside the bed')] },
+      { type: 'full', image: z(15, 1800, 1040, 'ZYLA e-commerce concept on a laptop') },
+      { type: 'two-col', images: [z(16, 1768, 2035, 'ZYLA business card'), z(17, 1768, 2035, 'ZYLA branded cap with pins')] },
+      { type: 'two-col', images: [z(18, 1727, 2049, 'ZYLA Energy keychain'), z(19, 1727, 2049, 'ZYLA Chill tote bag')] },
+      { type: 'full', image: z(20, 1800, 1005, 'Friends holding ZYLA canisters') },
+      { type: 'two-col', images: [z(21, 1772, 2136, 'Taping up a ZYLA shipping box'), z(22, 1772, 2136, 'ZYLA gift box packaging')] },
+      { type: 'full', image: z(23, 1800, 1030, 'ZYLA canisters and gummy wrappers styled on colour blocks') },
+    ],
+  },
   {
     slug: 'logofolio-2024',
     title: 'Logofolio 2024',
@@ -126,7 +189,8 @@ export const projects: Project[] = [
 ];
 
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug);
-export const getNextProject = (slug: string) => {
+/** The `n` projects that follow `slug` in the list (wrapping), never including `slug` itself. */
+export const getMoreProjects = (slug: string, n = 3) => {
   const i = projects.findIndex((p) => p.slug === slug);
-  return projects[(i + 1) % projects.length];
+  return Array.from({ length: Math.min(n, projects.length - 1) }, (_, k) => projects[(i + 1 + k) % projects.length]);
 };

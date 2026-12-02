@@ -73,7 +73,7 @@ body {
 
 @layer components {
   .label {
-    @apply font-mono text-xs font-bold uppercase tracking-wider text-blueberry md:text-sm;
+    @apply font-mono text-sm font-bold uppercase tracking-wide text-blueberry md:text-base;
   }
   .display {
     @apply font-display font-extrabold uppercase;
