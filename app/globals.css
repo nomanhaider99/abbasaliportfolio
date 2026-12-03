@@ -11,6 +11,7 @@
 html {
   background: var(--cream);
   color: var(--ink);
+  font-synthesis-weight: none; /* Bebas Neue has one weight: never fake a bold */
   scrollbar-width: thin;
   scrollbar-color: var(--blueberry) var(--cream);
 }

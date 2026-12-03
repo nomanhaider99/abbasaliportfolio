@@ -15,7 +15,7 @@ const config: Config = {
       fontFamily: {
         display: ['var(--font-display)', 'Arial', 'sans-serif'],
         body: ['var(--font-body)', 'system-ui', 'sans-serif'],
-        mono: ['var(--font-mono)', '"Arial Narrow"', 'Arial', 'sans-serif'],
+        mono: ['var(--font-mono)', 'Impact', 'Arial Narrow', 'sans-serif'],
       },
       fontSize: {
         mega: ['clamp(3rem, 12vw, 14rem)', { lineHeight: '0.85', letterSpacing: '-0.02em' }],

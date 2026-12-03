@@ -45,6 +45,14 @@ const pk = (n: number, h: number, alt: string): Img => ({
   h,
 });
 
+/** H04 artwork: `w`/`h` are the exported JPEG sizes. Most frames are 1400x1050. */
+const hz = (n: number, alt: string, w = 1400, h = 1050): Img => ({
+  src: `/work/h04/${String(n).padStart(2, '0')}.jpg`,
+  alt,
+  w,
+  h,
+});
+
 export const projects: Project[] = [
   {
     slug: 'zyla-gummy-supplement-branding',
@@ -99,6 +107,66 @@ export const projects: Project[] = [
       { type: 'full', image: z(20, 1800, 1005, 'Friends holding ZYLA canisters') },
       { type: 'two-col', images: [z(21, 1772, 2136, 'Taping up a ZYLA shipping box'), z(22, 1772, 2136, 'ZYLA gift box packaging')] },
       { type: 'full', image: z(23, 1800, 1030, 'ZYLA canisters and gummy wrappers styled on colour blocks') },
+    ],
+  },
+  {
+    slug: 'h04-fitness-branding',
+    title: 'H04',
+    category: 'Fitness & Human Performance',
+    client: 'H04',
+    year: '2026',
+    role: 'Brand identity, environmental graphics and packaging',
+    services: ['Brand Identity', 'Logo Design', 'Environmental Graphics', 'Packaging Design', 'App UI Concept'],
+    tags: ['Brand Identity', 'Logo Design', 'Environmental Graphics', 'Packaging Design', 'App UI Concept'],
+    featured: true,
+    icon: '/work/h04/icon.png',
+    card: '/work/h04/10.jpg',
+    seo: {
+      title: 'H04 | Fitness Branding & Performance Lab Design',
+      description:
+        'Explore H04’s fitness branding and visual identity, from gym signage and performance apparel to energy drink packaging and a training app concept.',
+    },
+    intro:
+      'A technical identity for a human performance lab: an angular wordmark, a standalone H symbol and a single neon-yellow accent.',
+    cover: { src: '/work/h04/01.jpg', alt: 'H04 Human Performance: a runner in motion beside the H04 wordmark' },
+    story: [
+      {
+        heading: 'The Context',
+        paragraphs: [
+          'H04 is a human performance lab built around structured training and measurable progress. Its four-hours-a-week training concept puts strength, intensity and recovery into a routine that can be tracked over time.',
+          'The fitness branding challenge was to make that sense of precision visible across the whole experience, from the first encounter with the brand to the training floor and the performance dashboard.',
+        ],
+      },
+      {
+        heading: 'The Solution',
+        paragraphs: [
+          'An angular wordmark, a standalone H symbol and SF Mono typography give H04 a technical visual identity. A grayscale palette with a single neon-yellow accent creates a consistent point of emphasis, from illuminated gym signage to the metrics highlighted in the app concept.',
+          'The system scales from garment labels and membership cards to gym wayfinding, outdoor advertising and energy drink packaging. On screen, the same visual language carries into dashboard concepts for training load, readiness and recovery.',
+        ],
+      },
+    ],
+    blocks: [
+      { type: 'full', image: hz(2, 'H04 poster and H symbol signage', 1400, 944) },
+      { type: 'full', image: hz(3, 'H04 wordmark over a runner with the Lab app dashboard') },
+      { type: 'two-col', images: [hz(4, 'H symbol construction grid', 679, 912), hz(5, 'H04 wordmark construction on a grid', 679, 912)] },
+      { type: 'full', image: hz(6, 'SF Mono typography specimen') },
+      { type: 'full', image: hz(7, 'H symbol on neon-yellow dumbbells') },
+      { type: 'full', image: hz(8, 'H04 wordmark on an athlete’s back') },
+      { type: 'full', image: hz(9, 'H04 outdoor advertising at a bus shelter') },
+      { type: 'full', image: hz(10, 'H04 illuminated building signage') },
+      { type: 'full', image: hz(11, 'H04 gym with a performance dashboard overlay') },
+      { type: 'full', image: hz(12, 'H04 hoodie and garment label details') },
+      { type: 'full', image: hz(13, 'H04 neon-yellow wayfinding sign') },
+      { type: 'full', image: hz(14, 'H04 training floor with recovery analysis') },
+      { type: 'full', image: hz(15, 'H04 gym bag with the H symbol') },
+      { type: 'full', image: hz(16, 'H04 energy drink cans and membership cards') },
+      { type: 'full', image: hz(17, 'H04 performance apparel') },
+      { type: 'full', image: hz(18, 'H04 premium membership card') },
+      { type: 'full', image: hz(19, 'H04 energy drink cans on a shelf') },
+      { type: 'full', image: hz(20, 'Track your key metrics: H04 performance pyramid') },
+      { type: 'full', image: hz(21, 'H04 outdoor advertising in an empty hall') },
+      { type: 'two-col', images: [hz(22, 'H04 app concept on a phone', 679, 912), hz(23, 'H04 runner visual with the neon line', 679, 912)] },
+      { type: 'two-col', images: [hz(24, 'H04 Lab app on a smartwatch', 634, 1050), hz(25, 'H04 neon-yellow performance jacket', 766, 1050)] },
     ],
   },
   {
