@@ -11,9 +11,14 @@ export default function WorkIndex() {
         </h1>
       </div>
 
-      <div className="grid gap-8 md:grid-cols-3 md:gap-x-6 md:gap-y-14">
+      <div className="grid gap-8 sm:grid-cols-2 md:gap-x-6 md:gap-y-14 lg:grid-cols-3">
         {projects.map((p, i) => (
-          <ProjectCard key={p.slug} project={p} index={i} aspect={i % 3 === 1 ? 'aspect-[4/5]' : 'aspect-square'} />
+          <ProjectCard
+            key={p.slug}
+            project={p}
+            index={i}
+            aspect={i % 3 === 1 ? 'aspect-square lg:aspect-[4/5]' : 'aspect-square'}
+          />
         ))}
       </div>
     </section>

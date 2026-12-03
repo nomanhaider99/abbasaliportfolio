@@ -19,7 +19,7 @@ export default function CopyEmail({ email }: { email: string }) {
       <button
         type="button"
         onClick={copy}
-        className="display break-all text-left text-2xl underline-offset-8 hover:underline md:text-4xl"
+        className="display break-words text-left text-2xl underline-offset-8 hover:underline md:text-4xl"
         aria-label={`Copy email address ${email}`}
       >
         {email}

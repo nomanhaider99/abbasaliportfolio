@@ -41,7 +41,7 @@ export default function Header() {
           hidden && !open && '-translate-y-full',
         )}
       >
-        <div className="container-x grid h-16 grid-cols-[1fr_auto_1fr] items-center md:h-20">
+        <div className="container-x grid h-16 grid-cols-[auto_1fr_auto] items-center md:h-20 md:grid-cols-[1fr_auto_1fr]">
           <nav aria-label="Primary" className="hidden items-center gap-2 md:flex">
             {site.nav.map((n) => {
               const current = pathname.startsWith(n.href);
@@ -92,7 +92,7 @@ export default function Header() {
 
           <Link
             href="/"
-            className="display justify-self-center text-xl leading-none md:text-4xl"
+            className="display justify-self-center whitespace-nowrap text-lg leading-none min-[400px]:text-xl md:text-4xl"
             aria-label="Abbas Ali, home"
           >
             abbas ali.
@@ -102,7 +102,7 @@ export default function Header() {
             href="/contact"
             variant={open ? 'invert-solid' : 'solid'}
             arrow="up-right"
-            className="justify-self-end px-4 py-1.5 text-xs md:px-6 md:py-2.5 md:text-sm"
+            className="justify-self-end whitespace-nowrap px-3 py-1.5 text-xs min-[400px]:px-4 md:px-6 md:py-2.5 md:text-sm"
           >
             Let&apos;s Talk
           </Button>

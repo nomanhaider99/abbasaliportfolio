@@ -56,7 +56,7 @@ export default function Footer() {
             Okay, that&apos;s enough website.
           </p>
           <p className="label mb-3 opacity-60">(Say hello)</p>
-          <a href={`mailto:${site.email}`} className="display break-all text-2xl underline-offset-8 hover:underline md:text-5xl">
+          <a href={`mailto:${site.email}`} className="display break-words text-[clamp(1.5rem,2.9vw,3.25rem)] underline-offset-8 hover:underline">
             {site.email}
           </a>
         </div>

@@ -127,7 +127,7 @@ export default function ProjectCard({ project, className, aspect = 'aspect-squar
           <h3 className="font-display text-base font-extrabold uppercase leading-tight md:text-xl">
             {project.title}
           </h3>
-          <p className="label truncate">{project.category ?? project.services.slice(0, 2).join(' & ')}</p>
+          <p className="label line-clamp-2 leading-tight">{project.category ?? project.services.slice(0, 2).join(' & ')}</p>
         </div>
         <span
           aria-hidden

@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <section className="container-x grid gap-14 pb-24 pt-32 md:grid-cols-2 md:gap-20 md:pb-40 md:pt-44">
+    <section className="container-x grid gap-14 pb-24 pt-32 md:gap-20 md:pb-40 md:pt-44 lg:grid-cols-2">
       <div className="md:sticky md:top-32 md:self-start">
         <h1 className="display text-huge">
           <span className="block">

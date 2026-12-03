@@ -109,7 +109,7 @@ export default function AboutPage() {
             <h2 className="display mb-8 text-big">Awards &amp; features</h2>
             <ul className="border-t-2 border-cream/40">
               {site.about.awards.map((a, i) => (
-                <li key={a} className="flex items-baseline gap-4 border-b-2 border-cream/40 py-4 font-display text-xl font-bold uppercase md:text-3xl">
+                <li key={`${i}-${a}`} className="flex items-baseline gap-4 border-b-2 border-cream/40 py-4 font-display text-xl font-bold uppercase md:text-3xl">
                   <span className="label opacity-60">({String(i + 1).padStart(2, '0')})</span>
                   {a}
                 </li>

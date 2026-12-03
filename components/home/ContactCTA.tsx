@@ -33,10 +33,10 @@ export default function ContactCTA() {
             <MagneticButton href="/contact" className="h-36 w-36 text-lg md:h-56 md:w-56 md:text-2xl">
               Start →
             </MagneticButton>
-            <div className="space-y-4">
+            <div className="min-w-0 space-y-4">
               <a
                 href={`mailto:${site.email}`}
-                className="display block text-2xl underline-offset-8 hover:underline md:text-5xl"
+                className="display block break-words text-2xl underline-offset-8 hover:underline md:text-4xl lg:text-5xl"
               >
                 {site.email}
               </a>
