@@ -11,8 +11,8 @@ import { Star, Sparkle, Squiggle, Arrow, Spiral } from '@/components/ui/Doodles'
 
 // Floating "characters": project thumbnails that drift and react to the mouse.
 const floaters = [
-  { i: 0, cls: 'left-[4%] top-[57%] w-[38vw] md:left-[3%] md:top-[24%] md:w-[13vw]', depth: 40, rot: -8 },
-  { i: 1, cls: 'right-[5%] top-[55%] w-[38vw] md:right-[2%] md:top-[40%] md:w-[14vw]', depth: -60, rot: 7 },
+  { i: 0, cls: 'left-[6%] top-[64%] w-[30vw] md:left-[3%] md:top-[24%] md:w-[13vw]', depth: 40, rot: -8 },
+  { i: 1, cls: 'right-[6%] top-[62%] w-[30vw] md:right-[2%] md:top-[40%] md:w-[14vw]', depth: -60, rot: 7 },
   { i: 2, cls: 'left-[16%] bottom-[34%] hidden w-[12vw] md:block', depth: -30, rot: 5 },
 ];
 const bannerA = ['GOOD LOOKS INCLUDED', "LET'S MAKE IT MAKE SENSE"];
