@@ -33,7 +33,7 @@ export const site = {
       { year: '2025', title: 'Today', body: 'Taking on a select few projects each quarter.' },
     ],
     tools: ['Figma', 'Illustrator', 'Photoshop', 'After Effects', 'Webflow', 'Next.js'],
-    clients: ['Logofolio', 'IT Company', 'Bubble Tea', 'Fitness Brand', 'Music Brand', 'Real Estate'],
+    clients: ['ZYLA', 'LUNDA', 'XENORA', 'FITCO', 'H04', 'Parker'],
     awards: ['Placeholder: add awards or features', 'Placeholder: add awards or features'],
   },
 };
