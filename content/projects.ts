@@ -53,6 +53,14 @@ const hz = (n: number, alt: string, w = 1400, h = 1050): Img => ({
   h,
 });
 
+/** FITCO artwork: 1800px wide JPEGs, `h` is the exported height (most frames are 1800x1029). */
+const fc = (n: number, alt: string, h = 1029): Img => ({
+  src: `/work/fitco/${String(n).padStart(2, '0')}.jpg`,
+  alt,
+  w: 1800,
+  h,
+});
+
 export const projects: Project[] = [
   {
     slug: 'zyla-gummy-supplement-branding',
@@ -107,6 +115,70 @@ export const projects: Project[] = [
       { type: 'full', image: z(20, 1800, 1005, 'Friends holding ZYLA canisters') },
       { type: 'two-col', images: [z(21, 1772, 2136, 'Taping up a ZYLA shipping box'), z(22, 1772, 2136, 'ZYLA gift box packaging')] },
       { type: 'full', image: z(23, 1800, 1030, 'ZYLA canisters and gummy wrappers styled on colour blocks') },
+    ],
+  },
+  {
+    slug: 'fitco-fitness-branding-visual-identity',
+    title: 'FITCO',
+    category: 'Fitness, Training & Sports Performance',
+    client: 'FITCO',
+    year: '2026',
+    role: 'Brand identity, art direction and digital UI/UX',
+    services: ['Brand Identity', 'Logo Design', 'Visual Identity', 'Art Direction', 'Sportswear Design', 'Environmental Graphics', 'Digital UI/UX Design'],
+    tags: ['Brand Identity', 'Logo Design', 'Visual Identity', 'Art Direction', 'Sportswear Design', 'Environmental Graphics', 'Digital UI/UX Design'],
+    featured: true,
+    icon: '/work/fitco/icon.png',
+    card: '/work/fitco/card.jpg',
+    seo: {
+      title: 'FITCO | Fitness Branding & Visual Identity Design',
+      description:
+        'Explore FITCO’s bold fitness branding, featuring a geometric logo, sportswear, gym graphics, digital experiences and a performance-driven visual identity.',
+    },
+    intro:
+      'A powerful visual identity for a fitness and performance brand: an angular geometric symbol, a bold wordmark and a high-contrast red, black and white palette.',
+    cover: { src: '/work/fitco/01.jpg', alt: 'FITCO logo over a red athletic photograph' },
+    story: [
+      {
+        heading: 'The Context',
+        paragraphs: [
+          'FITCO is a fitness and performance brand built around strength, discipline and continuous improvement. The brand brings together physical training and digital fitness experiences, with an emphasis on precision, energy and resilience.',
+          'The branding challenge was to create a powerful and recognisable visual identity that reflects the intensity of athletic training while maintaining consistency across fitness environments, digital platforms, sportswear and marketing campaigns.',
+        ],
+      },
+      {
+        heading: 'The Solution',
+        paragraphs: [
+          'An angular geometric symbol and a bold wordmark form the foundation of FITCO’s brand identity, communicating movement, strength and determination. A high-contrast red, black and white colour palette reinforces the brand’s energetic and performance-driven personality.',
+          'The visual identity incorporates modular graphic patterns, dynamic typography and high-impact athletic photography. This flexible design system extends across gym interiors, training equipment, sportswear, branded merchandise, business stationery and outdoor advertising.',
+          'The same visual language carries into fitness website, mobile application and smartwatch concepts, creating a cohesive brand experience across physical and digital touchpoints.',
+        ],
+      },
+    ],
+    blocks: [
+      { type: 'full', image: fc(2, 'FITCO logo on white') },
+      { type: 'full', image: fc(3, 'FITCO brand collage: app, smartwatch and athletes', 1355) },
+      { type: 'full', image: fc(4, 'FITCO symbol sketches and concept exploration') },
+      { type: 'full', image: fc(5, 'FITCO wordmark construction') },
+      { type: 'full', image: fc(6, 'FITCO symbol construction grid') },
+      { type: 'full', image: fc(7, 'FITCO logo colour variations') },
+      { type: 'full', image: fc(8, 'FITCO symbol on white, red and black', 447) },
+      { type: 'full', image: fc(9, 'FITCO red, black and white colour palette') },
+      { type: 'full', image: fc(10, 'FITCO modular graphic pattern') },
+      { type: 'full', image: fc(11, 'FITCO brand values: unity, strength, precision, energy', 685) },
+      { type: 'full', image: fc(12, 'FITCO app icon on a track line') },
+      { type: 'full', image: fc(13, 'FITCO gym banners and social profile') },
+      { type: 'full', image: fc(14, 'Relentless: FITCO athletic photography with the symbol') },
+      { type: 'full', image: fc(15, 'FITCO stationery and business cards') },
+      { type: 'full', image: fc(16, 'FITCO punching bag and poster') },
+      { type: 'full', image: fc(17, 'FITCO gym interior with the wordmark wall') },
+      { type: 'full', image: fc(18, 'FITCO smartwatch and gym bag') },
+      { type: 'full', image: fc(19, 'FITCO sportswear: patterned t-shirt and cap') },
+      { type: 'full', image: fc(20, 'FITCO outdoor advertising: your progress tracked with precision') },
+      { type: 'full', image: fc(21, 'FITCO business card') },
+      { type: 'full', image: fc(22, 'FITCO flags: force, form, focus') },
+      { type: 'full', image: fc(23, 'FITCO fitness website on a laptop') },
+      { type: 'full', image: fc(24, 'FITCO mobile app concept') },
+      { type: 'two-col', images: [fc(25, 'FITCO campaign posters', 1339), fc(26, 'Show up even when it’s hard: FITCO social post', 1337)] },
     ],
   },
   {
