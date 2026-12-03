@@ -112,7 +112,7 @@ export const projects: Project[] = [
     tags: ['Brand Identity', 'Logo Design', 'HVAC Website Redesign', 'Responsive UI/UX Design', 'Social Media Design'],
     featured: true,
     icon: '/work/parker/icon.png',
-    card: '/work/parker/14.jpg',
+    card: '/work/parker/card.jpg',
     seo: {
       title: 'Parker | HVAC Website Redesign & Branding',
       description:
