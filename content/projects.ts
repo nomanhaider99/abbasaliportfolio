@@ -120,7 +120,7 @@ export const projects: Project[] = [
     tags: ['Brand Identity', 'Logo Design', 'Environmental Graphics', 'Packaging Design', 'App UI Concept'],
     featured: true,
     icon: '/work/h04/icon.png',
-    card: '/work/h04/10.jpg',
+    card: '/work/h04/card.jpg',
     seo: {
       title: 'H04 | Fitness Branding & Performance Lab Design',
       description:
