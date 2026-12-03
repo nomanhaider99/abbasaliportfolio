@@ -61,6 +61,22 @@ const fc = (n: number, alt: string, h = 1029): Img => ({
   h,
 });
 
+/** XENORA artwork: 1800px wide JPEGs, `h` is the exported height. */
+const xn = (n: number, alt: string, h: number): Img => ({
+  src: `/work/xenora/${String(n).padStart(2, '0')}.jpg`,
+  alt,
+  w: 1800,
+  h,
+});
+
+/** LUNDA artwork: 1800px wide JPEGs, `h` is the exported height. */
+const ld = (n: number, alt: string, h: number): Img => ({
+  src: `/work/lunda/${String(n).padStart(2, '0')}.jpg`,
+  alt,
+  w: 1800,
+  h,
+});
+
 export const projects: Project[] = [
   {
     slug: 'zyla-gummy-supplement-branding',
@@ -115,6 +131,110 @@ export const projects: Project[] = [
       { type: 'full', image: z(20, 1800, 1005, 'Friends holding ZYLA canisters') },
       { type: 'two-col', images: [z(21, 1772, 2136, 'Taping up a ZYLA shipping box'), z(22, 1772, 2136, 'ZYLA gift box packaging')] },
       { type: 'full', image: z(23, 1800, 1030, 'ZYLA canisters and gummy wrappers styled on colour blocks') },
+    ],
+  },
+  {
+    slug: 'lunda-padel-branding-sports-ui-ux',
+    title: 'LUNDA',
+    category: 'Sports, Padel & Sports Technology',
+    client: 'LUNDA',
+    year: '2026',
+    role: 'Brand identity, UI/UX and advertising design',
+    services: ['Brand Identity', 'Logo Design', 'Visual Identity', 'Art Direction', 'Website Design', 'Mobile App UI/UX', 'Dashboard Design', 'Sportswear Branding', 'Advertising Design'],
+    tags: ['Brand Identity', 'Logo Design', 'Visual Identity', 'Art Direction', 'Website Design', 'Mobile App UI/UX', 'Dashboard Design', 'Sportswear Branding', 'Advertising Design'],
+    featured: true,
+    icon: '/work/lunda/icon.png',
+    card: '/work/lunda/card.jpg',
+    seo: {
+      title: 'LUNDA | Padel Branding & Sports App UI/UX Design',
+      description:
+        'Explore LUNDA’s padel branding, featuring a dynamic visual identity, sports app UI/UX, performance analytics dashboards and athletic campaigns.',
+    },
+    intro:
+      'Branding and digital design for a contemporary padel brand: a geometric symbol, bold typography and a palette of electric blue, neon lime, black and soft grey.',
+    cover: { src: '/work/lunda/01.jpg', alt: 'LUNDA Padel: two silhouetted players on a deep blue background' },
+    story: [
+      {
+        heading: 'The Context',
+        paragraphs: [
+          'LUNDA is a contemporary padel brand that brings together competitive sport, player development and technology-driven experiences. Built around the energy and growing culture of padel, the brand connects players, clubs, tournaments and performance insights within a unified digital ecosystem.',
+          'The branding challenge was to balance the dynamic personality of a modern sports brand with the precision and functionality of a digital sports platform. The identity needed to feel competitive, accessible and recognisable across physical and digital environments.',
+        ],
+      },
+      {
+        heading: 'The Solution',
+        paragraphs: [
+          'A distinctive geometric symbol, bold typography and a striking colour palette of electric blue, neon lime, black and soft grey establish LUNDA’s contemporary sports brand identity. Dynamic graphic elements and expressive athletic photography capture the movement, intensity and social spirit of padel.',
+          'The digital experience combines structured dashboard layouts, tournament discovery, player profiles, rankings, match statistics and AI-powered performance analytics concepts. Intuitive navigation and data visualisation make complex sporting information more accessible.',
+          'The visual identity extends across mobile application interfaces, website design, branded sportswear, outdoor advertising and promotional campaigns, creating a cohesive brand experience that connects the court with the digital world.',
+        ],
+      },
+    ],
+    blocks: [
+      { type: 'full', image: ld(2, 'LUNDA mobile app with neon lime gradients', 1466) },
+      { type: 'full', image: ld(3, 'LUNDA tournament dashboard on a monitor', 1466) },
+      { type: 'long', image: ld(4, 'LUNDA website: book your court and plan your padel', 2730) },
+      { type: 'long', image: ld(5, 'LUNDA website: padel equipment shop', 3246) },
+      { type: 'full', image: ld(6, 'LUNDA campaign posters: Padel Decoded, More than Padel, Winners', 1466) },
+      { type: 'full', image: ld(7, 'LUNDA campaign posters: Tournaments, Play Smart', 1466) },
+      { type: 'full', image: ld(8, 'First game on us: LUNDA outdoor advertising in a metro station', 1442) },
+      { type: 'full', image: ld(9, 'LUNDA tone of voice and branded cap', 1466) },
+      { type: 'long', image: ld(10, 'LUNDA digital ecosystem: dashboard, court map and app', 3240) },
+      { type: 'full', image: ld(11, 'Keep playing, keep creating: LUNDA closing banner', 432) },
+    ],
+  },
+  {
+    slug: 'xenora-fintech-branding-ui-ux-design',
+    title: 'XENORA',
+    category: 'FinTech & Artificial Intelligence',
+    client: 'XENORA',
+    year: '2026',
+    role: 'Brand identity, UI/UX and website design',
+    services: ['Brand Identity', 'Logo Design', 'Visual Identity', 'FinTech Branding', 'Mobile App UI/UX', 'Dashboard Design', 'Website Design', 'Art Direction'],
+    tags: ['Brand Identity', 'Logo Design', 'Visual Identity', 'FinTech Branding', 'Mobile App UI/UX', 'Dashboard Design', 'Website Design', 'Art Direction'],
+    featured: true,
+    icon: '/work/xenora/icon.png',
+    card: '/work/xenora/card.jpg',
+    seo: {
+      title: 'XENORA | FinTech Branding & Financial App UI/UX Design',
+      description:
+        'Explore XENORA’s AI-powered fintech branding, featuring a modern visual identity, financial dashboard, mobile banking UI/UX and website design.',
+    },
+    intro:
+      'Branding and product design for an AI-powered financial management concept: a geometric logo, deep black, crisp white and luminous blue gradients.',
+    cover: { src: '/work/xenora/01.jpg', alt: 'XENORA website and app on a tilted laptop with a luminous blue gradient' },
+    story: [
+      {
+        heading: 'The Context',
+        paragraphs: [
+          'XENORA is an AI-powered financial management concept designed to simplify the way people manage, monitor and understand their money. Combining intelligent financial insights, smart budgeting, predictive analytics and instant transfers, the brand explores a more intuitive approach to digital finance.',
+          'The branding challenge was to create a distinctive visual identity that balances technological innovation with trust, simplicity and accessibility. The digital experience needed to make complex financial information feel approachable while establishing a premium presence within the fintech industry.',
+        ],
+      },
+      {
+        heading: 'The Solution',
+        paragraphs: [
+          'A distinctive geometric logo and bold, minimalist typography establish XENORA’s modern, technology-driven brand identity. A sophisticated palette of deep black, crisp white and luminous blue gradients creates a visual language that reflects intelligence, precision and innovation.',
+          'The digital design system extends across mobile banking interfaces, financial dashboards and responsive website concepts. Clean layouts, intuitive navigation, data visualisation and structured information hierarchies make financial insights easier to understand.',
+          'The identity is further reinforced through outdoor advertising, promotional graphics and digital marketing concepts, creating a cohesive brand experience across every touchpoint.',
+        ],
+      },
+    ],
+    blocks: [
+      { type: 'full', image: xn(2, 'XENORA logo on white', 1029) },
+      { type: 'full', image: xn(3, 'XENORA app icon construction', 945) },
+      { type: 'full', image: xn(4, 'XENORA app icon on a phone home screen', 937) },
+      { type: 'full', image: xn(5, 'Smart by design, secure by default: XENORA features', 1215) },
+      { type: 'full', image: xn(6, 'XENORA brand collage: gradients, wordmark and outdoor advertising', 1349) },
+      { type: 'full', image: xn(7, 'XENORA AI agents on a mobile app', 977) },
+      { type: 'full', image: xn(8, 'XENORA mobile banking screens', 875) },
+      { type: 'full', image: xn(9, 'XENORA mobile app user flow', 1918) },
+      { type: 'long', image: xn(10, 'XENORA mobile app screens overview', 2659) },
+      { type: 'full', image: xn(11, 'XENORA dashboard on a laptop', 1479) },
+      { type: 'full', image: xn(12, 'XENORA dashboard: spending trends and insights', 1127) },
+      { type: 'full', image: xn(13, 'XENORA graphic patterns with mobile app screens', 943) },
+      { type: 'full', image: xn(14, 'XENORA app and website across devices', 1659) },
+      { type: 'long', image: xn(15, 'XENORA website design: give AI a budget', 3456) },
     ],
   },
   {
