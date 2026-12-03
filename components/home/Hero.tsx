@@ -11,8 +11,8 @@ import { Star, Sparkle, Squiggle, Arrow, Spiral } from '@/components/ui/Doodles'
 
 // Floating "characters": project thumbnails that drift and react to the mouse.
 const floaters = [
-  { i: 0, cls: 'left-[3%] top-[44%] w-[30vw] md:left-[3%] md:top-[24%] md:w-[13vw]', depth: 40, rot: -8 },
-  { i: 1, cls: 'right-[3%] top-[48%] w-[30vw] md:right-[2%] md:top-[40%] md:w-[14vw]', depth: -60, rot: 7 },
+  { i: 0, cls: 'left-[4%] top-[57%] w-[38vw] md:left-[3%] md:top-[24%] md:w-[13vw]', depth: 40, rot: -8 },
+  { i: 1, cls: 'right-[5%] top-[55%] w-[38vw] md:right-[2%] md:top-[40%] md:w-[14vw]', depth: -60, rot: 7 },
   { i: 2, cls: 'left-[16%] bottom-[34%] hidden w-[12vw] md:block', depth: -30, rot: 5 },
 ];
 const bannerA = ['GOOD LOOKS INCLUDED', "LET'S MAKE IT MAKE SENSE"];
@@ -25,7 +25,7 @@ function Tag({ children, className, rot }: { children: React.ReactNode; classNam
       aria-hidden
       data-float
       style={{ rotate: `${rot}deg` }}
-      className={`pointer-events-none absolute z-20 whitespace-nowrap rounded-full bg-blueberry px-3 py-1.5 ring-2 ring-cream font-display text-[0.6rem] font-bold normal-case leading-none tracking-normal text-cream md:px-5 md:py-3 md:text-base ${className}`}
+      className={`pointer-events-none absolute z-20 whitespace-nowrap rounded-full bg-blueberry px-3 py-1.5 ring-2 ring-cream font-display text-xs font-bold normal-case leading-none tracking-normal text-cream min-[400px]:px-4 min-[400px]:py-2 md:px-5 md:py-3 md:text-base ${className}`}
     >
       {children}
     </span>
@@ -142,7 +142,8 @@ export default function Hero() {
           </div>
         ))}
 
-        <h1 className="display relative z-[5] mt-6 text-center text-[clamp(3rem,10vw,11rem)] leading-[0.82] md:mt-10">
+        {/* Phones: large stacked headline (DESIGNS / THAT / REALLY / STICK.) that fills the screen */}
+        <h1 className="display relative z-[5] mt-4 px-3 text-center text-[clamp(3.75rem,20vw,5.75rem)] leading-[0.84] md:mt-10 md:px-0 md:text-[clamp(3rem,10vw,11rem)] md:leading-[0.82]">
           <span className="relative block">
             <SplitText text="DESIGNS" waitForPreloader onScroll={false} delay={0.1} interactive />
             <Tag className="left-[34%] top-[22%]" rot={-4}>
@@ -151,7 +152,7 @@ export default function Hero() {
           </span>
           <span className="relative block">
             <SplitText text="THAT REALLY" waitForPreloader onScroll={false} delay={0.3} interactive />
-            <Tag className="left-[8%] top-[18%]" rot={-8}>
+            <Tag className="left-[6%] top-[38%] md:left-[8%] md:top-[18%]" rot={-8}>
               Branding &amp; design
             </Tag>
           </span>
@@ -159,12 +160,12 @@ export default function Hero() {
             <Marked variant="underline" delay={1.4} markClassName="text-blueberry">
               <SplitText text="STICK." waitForPreloader onScroll={false} delay={0.5} interactive />
             </Marked>
-            <Tag className="right-[10%] top-[34%]" rot={5}>
+            <Tag className="right-[4%] top-[44%] md:right-[10%] md:top-[34%]" rot={5}>
               No funny business
             </Tag>
           </span>
         </h1>
-        <p className="label relative z-[5] mt-8 !text-ink max-w-xs px-5 text-center md:mt-10">
+        <p className="label relative z-[5] mt-6 max-w-sm px-5 text-center !text-base !text-ink md:mt-10 md:!text-base">
           Logos · Branding · Graphics · Web · Apps
         </p>
       </div>
