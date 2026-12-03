@@ -37,6 +37,14 @@ const z = (n: number, w: number, h: number, alt: string): Img => ({
   h,
 });
 
+/** Parker artwork: `w`/`h` are the exported JPEG sizes. */
+const pk = (n: number, h: number, alt: string): Img => ({
+  src: `/work/parker/${String(n).padStart(2, '0')}.jpg`,
+  alt,
+  w: 1800,
+  h,
+});
+
 export const projects: Project[] = [
   {
     slug: 'zyla-gummy-supplement-branding',
@@ -91,6 +99,60 @@ export const projects: Project[] = [
       { type: 'full', image: z(20, 1800, 1005, 'Friends holding ZYLA canisters') },
       { type: 'two-col', images: [z(21, 1772, 2136, 'Taping up a ZYLA shipping box'), z(22, 1772, 2136, 'ZYLA gift box packaging')] },
       { type: 'full', image: z(23, 1800, 1030, 'ZYLA canisters and gummy wrappers styled on colour blocks') },
+    ],
+  },
+  {
+    slug: 'parker-hvac-website-redesign',
+    title: 'Parker',
+    category: 'Heating, Ventilation & Air Conditioning (HVAC)',
+    client: 'Parker Heating & Cooling',
+    year: '2025',
+    role: 'Brand identity and UI/UX design',
+    services: ['Brand Identity', 'Logo Design', 'HVAC Website Redesign', 'Responsive UI/UX Design', 'Social Media Design'],
+    tags: ['Brand Identity', 'Logo Design', 'HVAC Website Redesign', 'Responsive UI/UX Design', 'Social Media Design'],
+    featured: true,
+    icon: '/work/parker/icon.png',
+    card: '/work/parker/14.jpg',
+    seo: {
+      title: 'Parker | HVAC Website Redesign & Branding',
+      description:
+        'Explore Parker’s HVAC website redesign and branding, featuring responsive layouts, clear service navigation and a new heating and cooling logo.',
+    },
+    intro:
+      'A website redesign and brand identity for Parker, an HVAC company: clear services, responsive layouts and a logo that pairs a snowflake with a flame.',
+    cover: { src: '/work/parker/09.jpg', alt: 'Parker homepage layout with imagery' },
+    story: [
+      {
+        heading: 'The Context',
+        paragraphs: [
+          'Parker provides heating, cooling and ventilation services for year-round home comfort. The HVAC website redesign focused on making it easier for homeowners to find the right service, understand what to expect and request help.',
+          'The project also needed a consistent brand identity that would carry across the website and social media, with a layout that worked just as well on a phone as on a desktop.',
+        ],
+      },
+      {
+        heading: 'The Solution',
+        paragraphs: [
+          'The redesign puts core HVAC services front and centre, with dedicated sections for heating, air conditioning and ventilation. Prominent enquiry buttons give visitors a clear next step, while technician photography and a project gallery show the kinds of installations and repairs Parker handles.',
+          'A logo that pairs a snowflake with a flame captures both sides of the business. Deep orange, dark blue and Neue Montreal typography tie the identity together across responsive website layouts and social media graphics.',
+        ],
+      },
+    ],
+    blocks: [
+      { type: 'full', image: pk(1, 1543, 'Parker HVAC website on a desktop monitor') },
+      { type: 'full', image: pk(2, 1534, 'Parker project overview: a modern, clean HVAC redesign') },
+      { type: 'full', image: pk(3, 1530, 'Parker logo on an outdoor air conditioning unit') },
+      { type: 'full', image: pk(4, 1579, 'Parker app icon and mobile website') },
+      { type: 'full', image: pk(5, 1414, 'Technicians servicing an air conditioning unit') },
+      { type: 'full', image: pk(6, 1543, 'Parker website on a desktop display') },
+      { type: 'full', image: pk(7, 1543, 'Parker services page on a laptop') },
+      { type: 'long', image: pk(8, 2769, 'Neue Montreal typography and Parker colour palette') },
+      { type: 'full', image: pk(10, 2622, 'Responsive layout grids for desktop, tablet and mobile') },
+      { type: 'long', image: pk(11, 4935, 'Parker responsive website screens') },
+      { type: 'long', image: pk(12, 3689, 'Parker mobile website sections') },
+      { type: 'full', image: pk(13, 1542, 'Quality you can trust: Parker service statistics') },
+      { type: 'full', image: pk(14, 2042, 'Parker mobile website screens') },
+      { type: 'full', image: pk(15, 2983, 'Parker services and project gallery') },
+      { type: 'full', image: pk(16, 1543, 'Parker professional heating and cooling solutions') },
     ],
   },
   {
