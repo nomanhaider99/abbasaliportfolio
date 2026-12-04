@@ -10,6 +10,8 @@ import Button from '@/components/ui/Button';
 const ZIGZAG = Array.from({ length: 16 }, (_, i) => `${i === 0 ? 'M' : 'L'} ${-6 + i * 7.5} ${i % 2 ? 44 : -4}`).join(' ');
 import { cn } from '@/lib/utils';
 
+const DARK_HERO = ['lunda-padel-branding-sports-ui-ux'];
+
 /** Slim three-part header: nav left, wordmark centre, CTA right. */
 export default function Header() {
   const [open, setOpen] = useState(false);
@@ -18,6 +20,9 @@ export default function Header() {
   const pathname = usePathname();
 
   useEffect(() => setOpen(false), [pathname]);
+
+  // Pages with a dark full-bleed hero get white header text until the bar turns solid.
+  const light = DARK_HERO.some((s) => pathname.endsWith(s)) && !scrolled && !open;
 
   useEffect(() => {
     let last = window.scrollY;
@@ -38,6 +43,7 @@ export default function Header() {
           'fixed inset-x-0 top-0 z-50 transition-[transform,background-color] duration-500',
           scrolled && !open && 'border-b-2 border-ink bg-cream/95 backdrop-blur',
           open && 'inverted text-cream',
+          light && 'text-cream',
           hidden && !open && '-translate-y-full',
         )}
       >
@@ -51,7 +57,8 @@ export default function Header() {
                   href={n.href}
                   aria-current={current ? 'page' : undefined}
                   className={cn(
-                    'group/nav relative inline-flex items-center overflow-hidden rounded-full bg-ink/[0.06] px-5 py-2 font-display text-sm font-bold transition-colors duration-500 hover:text-cream hover:delay-[900ms]',
+                    'group/nav relative inline-flex items-center overflow-hidden rounded-full px-5 py-2 font-display text-sm font-bold transition-colors duration-500 hover:text-cream hover:delay-[900ms]',
+                    light ? 'bg-cream/15' : 'bg-ink/[0.06]',
                     current && 'ring-2 ring-blueberry',
                   )}
                 >

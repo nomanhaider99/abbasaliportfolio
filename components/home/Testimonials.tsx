@@ -32,7 +32,13 @@ function Card({ t, i }: { t: Testimonial; i: number }) {
       style={{ '--r': `${tilt}deg` } as React.CSSProperties}
     >
       {/* speech-bubble tail */}
-      <span aria-hidden className={cn('absolute -bottom-2 left-10 h-5 w-5 rotate-45', skin.card.split(' ')[0], skin.card.includes('border') && 'border-b-2 border-r-2 border-ink')} />
+      {skin.card.includes('border') ? (
+        <span aria-hidden className="absolute left-9 top-full h-4 w-7 bg-ink [clip-path:polygon(0_0,100%_0,50%_100%)]">
+          <span className="absolute inset-x-[3px] -top-[2px] h-[calc(100%-1px)] bg-cream [clip-path:polygon(0_-100%,100%_-100%,100%_0,50%_100%,0_0)]" />
+        </span>
+      ) : (
+        <span aria-hidden className={cn('absolute -bottom-2 left-10 h-5 w-5 rotate-45', skin.card.split(' ')[0])} />
+      )}
       <div>
         <div className={cn('mb-5 flex gap-1', skin.star)} aria-label="5 out of 5 stars" role="img">
           {Array.from({ length: 5 }).map((_, k) => (

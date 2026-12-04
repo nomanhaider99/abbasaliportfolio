@@ -2,6 +2,7 @@ import { projects } from '@/content/projects';
 import ProjectCard from '@/components/work/ProjectCard';
 import Button from '@/components/ui/Button';
 import Badge from '@/components/ui/Badge';
+import Marquee from '@/components/ui/Marquee';
 import CtaHeading from '@/components/home/CtaHeading';
 import { Star, Sparkle } from '@/components/ui/Doodles';
 
@@ -12,6 +13,7 @@ export default function SelectedWork() {
   const second = featured.slice(3, 6);
 
   return (
+    <>
     <section className="container-x pb-16 pt-20 md:pb-32 md:pt-32" aria-labelledby="selected-work">
       <div className="mb-10 text-center md:mb-16">
         <p className="label mb-4">(Featured projects)</p>
@@ -27,8 +29,20 @@ export default function SelectedWork() {
           <ProjectCard key={p.slug} project={p} index={i} priority={i === 0} aspect="aspect-[4/5]" />
         ))}
       </div>
-      {/* Breather panel: compact ink block with doodles and an animated headline */}
-      <div className="relative mt-12 overflow-hidden rounded-3xl md:mt-20">
+    </section>
+
+    {/* Crossed marquee tapes mark the break between the two sections */}
+    <div aria-hidden className="relative h-32 overflow-hidden bg-[linear-gradient(to_bottom,#fff_50%,#0A0A0A_50%)] md:h-56">
+      <div className="absolute inset-x-[-5%] top-1/2 -translate-y-1/2 -rotate-[2.2deg]">
+        <Marquee inverted reverse items={['ALL WORK', 'FULL ARCHIVE', 'ALL WORK', 'FULL ARCHIVE']} />
+      </div>
+      <div className="absolute inset-x-[-5%] top-1/2 -translate-y-1/2 rotate-[2.2deg]">
+        <Marquee items={['SELECTED WORKS', 'SEE EVERYTHING', 'SELECTED WORKS', 'SEE EVERYTHING']} className="bg-ink text-cream border-ink" />
+      </div>
+    </div>
+
+    <section className="inverted relative overflow-hidden bg-ink text-cream" aria-label="See all work">
+      <div className="relative">
         <div aria-hidden className="pointer-events-none absolute left-[5%] top-6 hidden text-blueberry md:block">
           <Star className="h-10 w-10 animate-spin-slow" />
         </div>
@@ -36,7 +50,7 @@ export default function SelectedWork() {
           <Sparkle className="h-7 w-7 animate-pulse md:h-12 md:w-12" />
         </div>
 
-        <div className="relative z-10 flex flex-col items-center gap-6 px-6 py-12 text-center md:gap-7 md:py-16">
+        <div className="relative z-10 flex flex-col items-center gap-6 px-6 py-16 text-center md:gap-8 md:py-24">
           <CtaHeading />
           <Button href="/work" variant="solid" className="md:px-10 md:py-4 md:text-lg">
             All work →
@@ -51,5 +65,6 @@ export default function SelectedWork() {
         </div>
       </div>
     </section>
+    </>
   );
 }
