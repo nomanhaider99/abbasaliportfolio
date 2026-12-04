@@ -68,6 +68,14 @@ const vs = (n: number, alt: string, h: number): Img => ({
   h,
 });
 
+/** STACK artwork: 1800px wide JPEGs, `h` is the exported height. */
+const sk = (n: number, alt: string, h: number): Img => ({
+  src: `/work/stack/${String(n).padStart(2, '0')}.jpg`,
+  alt,
+  w: 1800,
+  h,
+});
+
 export const projects: Project[] = [
   {
     slug: 'zyla-gummy-supplement-branding',
@@ -526,6 +534,59 @@ export const projects: Project[] = [
       { type: 'full', image: vs(16, 'One product, two customers: guest app and hotel dashboard', 1310) },
       { type: 'full', image: vs(17, 'The whole hotel at a glance: Vesper dashboard on a laptop', 1351) },
       { type: 'full', image: vs(18, '12 weeks, 6 hotels, 68 of 100 windows lit: the pilot bill', 1517) },
+    ],
+  },
+  {
+    slug: 'stack-burger-branding-restaurant-design',
+    title: 'STACK',
+    category: 'Food & Beverage · Fast Food & Hospitality',
+    client: 'STACK',
+    year: '2026',
+    role: 'Brand identity, packaging and website design',
+    services: ['Brand Identity', 'Logo Design', 'Visual Identity', 'Packaging Design', 'Website Design', 'Art Direction', 'Food Truck Branding', 'Environmental Graphics', 'Advertising Design'],
+    tags: ['Brand Identity', 'Logo Design', 'Visual Identity', 'Packaging Design', 'Website Design', 'Art Direction', 'Food Truck Branding', 'Environmental Graphics', 'Advertising Design'],
+    featured: true,
+    icon: '/work/stack/icon.png',
+    card: '/work/stack/card.jpg',
+    seo: {
+      title: 'STACK | Burger Branding & Restaurant Website Design',
+      description:
+        'Explore STACK’s bold burger branding, featuring a distinctive visual identity, takeaway packaging, restaurant website design and food truck graphics.',
+    },
+    intro:
+      'Branding for a contemporary burger brand: an expressive wordmark, bold typography and a high-impact palette of vibrant red, warm cream and deep black.',
+    cover: { src: '/work/stack/01.jpg', alt: 'STACK sticker on a stacked double cheeseburger' },
+    story: [
+      {
+        heading: 'The Context',
+        paragraphs: [
+          'STACK is a contemporary burger brand built around bold flavours, stacked ingredients and authentic street food culture. With its energetic personality and playful approach to fast food, the brand celebrates good food, social experiences and memorable moments.',
+          'The branding challenge was to create a distinctive and recognisable restaurant brand identity that stands out in the competitive fast-food industry. The visual experience needed to capture the indulgence of stacked burgers while connecting with a younger, lifestyle-driven audience across physical and digital platforms.',
+        ],
+      },
+      {
+        heading: 'The Solution',
+        paragraphs: [
+          'An expressive wordmark, bold typography and a high-impact colour palette of vibrant red, warm cream and deep black establish STACK’s confident visual identity. Playful food illustrations, custom icons and sticker-inspired graphics reinforce the brand’s approachable street food personality.',
+          'The creative direction combines mouth-watering food photography with authentic lifestyle imagery and punchy messaging, including “Built to Be Stacked” and “Good Food. Real Vibes.”',
+          'The restaurant website design brings this personality into a responsive digital experience through engaging layouts, prominent food photography, menu presentations and bold visual storytelling.',
+          'The identity extends across takeaway packaging, food truck graphics, staff uniforms, branded merchandise, outdoor advertising, restaurant signage and neon installations, creating a consistent and memorable fast-food brand experience.',
+        ],
+      },
+    ],
+    blocks: [
+      { type: 'full', image: sk(2, 'Built. Stacked. Served: STACK stickers and a burger in hand', 1070) },
+      { type: 'full', image: sk(3, 'STACK sticker seal on kraft paper packaging', 1028) },
+      { type: 'full', image: sk(4, 'STACK food truck with menu board and icons', 1028) },
+      { type: 'full', image: sk(5, 'STACK receipt and staff uniform', 1194) },
+      { type: 'full', image: sk(6, 'STACK website hero: built to be stacked', 1312) },
+      { type: 'long', image: sk(7, 'STACK website desktop and mobile layouts', 1756) },
+      { type: 'full', image: sk(8, 'STACK branded t-shirts and cups', 1007) },
+      { type: 'long', image: sk(9, 'STACK website menu and mobile pages', 4028) },
+      { type: 'full', image: sk(10, 'STACK good burgers fresh and tasty street sign', 1161) },
+      { type: 'full', image: sk(11, 'Good food, real vibes: STACK social campaign', 1024) },
+      { type: 'full', image: sk(12, 'Meet the double: STACK billboard', 1024) },
+      { type: 'full', image: sk(13, 'STACK neon sign installation', 842) },
     ],
   },
 ];
