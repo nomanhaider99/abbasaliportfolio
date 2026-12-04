@@ -22,14 +22,13 @@ export default function SelectedWork() {
         </h2>
       </div>
 
-      <div className="grid gap-8 md:grid-cols-3 md:gap-6">
-        {first.map((p, i) => (
-          <ProjectCard key={p.slug} project={p} index={i} priority={i === 0} aspect={i === 1 ? 'aspect-[4/5]' : 'aspect-square'} />
+      <div className="grid gap-8 md:grid-cols-3 md:gap-x-6 md:gap-y-12">
+        {[...first, ...second].map((p, i) => (
+          <ProjectCard key={p.slug} project={p} index={i} priority={i === 0} aspect="aspect-[4/5]" />
         ))}
       </div>
-
       {/* Breather panel: compact ink block with doodles and an animated headline */}
-      <div className="relative my-8 overflow-hidden rounded-3xl md:my-6">
+      <div className="relative mt-12 overflow-hidden rounded-3xl md:mt-20">
         <div aria-hidden className="pointer-events-none absolute left-[5%] top-6 hidden text-blueberry md:block">
           <Star className="h-10 w-10 animate-spin-slow" />
         </div>
@@ -50,11 +49,6 @@ export default function SelectedWork() {
             </Badge>
           </div>
         </div>
-      </div>
-      <div className="grid gap-8 md:grid-cols-3 md:gap-6">
-        {second.map((p, i) => (
-          <ProjectCard key={p.slug} project={p} index={i + 3} aspect={i === 1 ? 'aspect-[4/5]' : 'aspect-square'} />
-        ))}
       </div>
     </section>
   );

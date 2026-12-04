@@ -17,7 +17,7 @@ export default function WorkIndex() {
             key={p.slug}
             project={p}
             index={i}
-            aspect={i % 3 === 1 ? 'aspect-square lg:aspect-[4/5]' : 'aspect-square'}
+            aspect="aspect-[4/5]"
           />
         ))}
       </div>
