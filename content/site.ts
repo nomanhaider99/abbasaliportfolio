@@ -10,7 +10,7 @@ export const site = {
   location: 'Karachi, PK', // from Behance profile
   timeZone: 'Asia/Karachi', // placeholder
   socials: [
-    { label: 'LinkedIn', href: 'https://linkedin.com/' }, // placeholder: add the profile URL
+    { label: 'LinkedIn', href: 'https://pk.linkedin.com/in/abbasalidesigner' },
     { label: 'WhatsApp', href: 'https://wa.me/923172866765' },
     { label: 'Mail', href: 'mailto:abbasithedesigner@gmail.com' },
   ],
@@ -31,8 +31,7 @@ export const site = {
       { year: '2023', title: 'Studio clients', body: 'Working with startups and agencies worldwide.' },
       { year: '2025', title: 'Today', body: 'Taking on a select few projects each quarter.' },
     ],
-    tools: ['Figma', 'Illustrator', 'Photoshop', 'After Effects', 'Webflow', 'Next.js'],
+    tools: ['Figma', 'Illustrator', 'Photoshop'],
     clients: ['ZYLA', 'LUNDA', 'XENORA', 'FITCO', 'H04', 'Parker', 'FreshMart', 'Vesper', 'STACK'],
-    awards: ['Placeholder: add awards or features', 'Placeholder: add awards or features'],
   },
 };

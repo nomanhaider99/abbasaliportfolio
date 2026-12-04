@@ -10,6 +10,30 @@ import SplitText from '@/components/ui/SplitText';
 import Marquee from '@/components/ui/Marquee';
 import Badge from '@/components/ui/Badge';
 
+/** Simple tool marks. On hover the card spins the icon and Figma's shapes spread apart. */
+function ToolIcon({ name }: { name: string }) {
+  if (name === 'Figma') {
+    const s = 'fill-current transition-transform duration-500 ease-out';
+    return (
+      <svg viewBox="0 0 38 57" className="h-full w-full text-cream" aria-hidden>
+        <path className={`${s} group-hover/tool:-translate-x-[2px] group-hover/tool:-translate-y-[2px]`} d="M19 0H9.5a9.5 9.5 0 0 0 0 19H19z" />
+        <path className={`${s} group-hover/tool:translate-x-[2px] group-hover/tool:-translate-y-[2px]`} d="M19 0h9.5a9.5 9.5 0 0 1 0 19H19z" />
+        <path className={`${s} group-hover/tool:-translate-x-[2px]`} d="M19 19H9.5a9.5 9.5 0 0 0 0 19H19z" />
+        <circle className={`${s} group-hover/tool:translate-x-[2px]`} cx="28.5" cy="28.5" r="9.5" />
+        <path className={`${s} group-hover/tool:-translate-x-[2px] group-hover/tool:translate-y-[2px]`} d="M19 38H9.5a9.5 9.5 0 1 0 9.5 9.5z" />
+      </svg>
+    );
+  }
+  const letters = name === 'Illustrator' ? 'Ai' : 'Ps';
+  return (
+    <svg viewBox="0 0 48 48" className="h-full w-full text-cream" aria-hidden>
+      <rect x="3" y="3" width="42" height="42" rx="9" fill="none" stroke="currentColor" strokeWidth="3.5" />
+      <text x="24" y="32" textAnchor="middle" fontSize="22" fontWeight="800" fill="currentColor" style={{ fontFamily: 'var(--font-display), Inter Tight, sans-serif' }}>
+        {letters}
+      </text>
+    </svg>
+  );
+}
 export default function AboutPage() {
   const portrait = useRef<HTMLDivElement>(null);
   const timeline = useRef<HTMLOListElement>(null);
@@ -63,7 +87,7 @@ export default function AboutPage() {
               <Badge rotate={12}>Based in {site.location}</Badge>
             </div>
           </div>
-          <div className="space-y-8 self-end">
+          <div className="space-y-8 self-start">
             <p className="display text-big md:text-[clamp(1.75rem,3vw,3.25rem)]">{site.about.statement}</p>
             {site.about.bio.map((p) => (
               <p key={p} className="max-w-xl text-lg md:text-xl">
@@ -93,32 +117,32 @@ export default function AboutPage() {
         </ol>
       </section>
 
-      <section className="inverted bg-ink py-16 text-cream md:py-32" aria-label="Tools and recognition">
-        <div className="container-x grid gap-12 md:grid-cols-2 md:gap-20">
-          <div>
-            <h2 className="display mb-8 text-big">Tools</h2>
-            <ul className="flex flex-wrap gap-3">
-              {site.about.tools.map((t) => (
-                <li key={t} className="rounded-full border-2 border-cream px-5 py-2 font-display text-lg font-bold uppercase md:text-2xl">
-                  {t}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <h2 className="display mb-8 text-big">Awards &amp; features</h2>
-            <ul className="border-t-2 border-cream/40">
-              {site.about.awards.map((a, i) => (
-                <li key={`${i}-${a}`} className="flex items-baseline gap-4 border-b-2 border-cream/40 py-4 font-display text-xl font-bold uppercase md:text-3xl">
-                  <span className="label opacity-60">({String(i + 1).padStart(2, '0')})</span>
-                  {a}
-                </li>
-              ))}
-            </ul>
-          </div>
+      <section className="inverted bg-ink py-16 text-cream md:py-32" aria-labelledby="tools">
+        <div className="container-x">
+          <h2 id="tools" className="display mb-8 text-big md:mb-12">
+            Tools
+          </h2>
+          <ul className="flex flex-wrap gap-4 md:gap-6">
+            {site.about.tools.map((name) => (
+              <li
+                key={name}
+                className="group/tool relative overflow-hidden rounded-full border-2 border-cream transition-colors duration-300 hover:border-blueberry"
+              >
+                <span
+                  aria-hidden
+                  className="absolute inset-0 translate-y-[101%] rounded-[inherit] bg-blueberry transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover/tool:translate-y-0"
+                />
+                <span className="relative z-10 flex items-center gap-4 py-3 pl-4 pr-7 md:gap-5 md:py-4 md:pl-5 md:pr-10">
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] group-hover/tool:rotate-[360deg] group-hover/tool:scale-110 md:h-16 md:w-16">
+                    <ToolIcon name={name} />
+                  </span>
+                  <span className="font-display text-xl font-bold uppercase md:text-3xl">{name}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
-
       <section className="container-x py-16 md:py-32" aria-labelledby="about-services">
         <h2 id="about-services" className="display mb-10 text-huge">
           Services

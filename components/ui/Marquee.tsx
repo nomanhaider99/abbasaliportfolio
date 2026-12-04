@@ -15,7 +15,7 @@ export default function Marquee({ items, className, inverted, reverse, separator
       {items.map((t, i) => (
         <span key={i} className="flex items-center">
           <span className="px-5 md:px-8">{t}</span>
-          <span className="px-1">{separator}</span>
+          <span className={cn('px-1', !inverted && 'text-blueberry')}>{separator}</span>
         </span>
       ))}
     </div>

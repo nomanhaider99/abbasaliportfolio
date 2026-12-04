@@ -126,7 +126,7 @@ export default function Testimonials() {
         <h2 id="testimonials" className="display text-[clamp(2.5rem,7vw,8rem)] leading-[0.9]">
           Apparently,
           <br />
-          they <Marked variant="circle" markClassName="text-blueberry">like</Marked> us
+          they <Marked variant="circle" markClassName="text-blueberry">like</Marked>
         </h2>
         <p className="mt-6 font-mono text-xs font-bold uppercase md:text-sm">
           <span className="text-blueberry">★★★★★</span> 5.0 average · hover to pause

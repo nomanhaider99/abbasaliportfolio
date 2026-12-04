@@ -9,7 +9,7 @@ import type { Project } from '@/content/types';
 
 type Props = { project: Project; index: number; className?: string; aspect?: string; priority?: boolean };
 
-/** A second image from the project, revealed through the cursor "lens". */
+/** A second image from the project, revealed after the colour wave. */
 function altImage(project: Project): { src: string; alt: string } {
   for (const b of project.blocks) {
     const list =
@@ -18,8 +18,8 @@ function altImage(project: Project): { src: string; alt: string } {
         : b.type === 'two-col' || b.type === 'three-col'
           ? b.images
           : [];
-    // skip the cover itself and very wide banners (they crop badly inside the round lens)
-    const hit = list.find((im) => im.src !== (project.card ?? project.cover.src) &&!(im.w && im.h && im.w / im.h > 2.2));
+    // skip the card image itself and very wide banners (they crop badly)
+    const hit = list.find((im) => im.src !== (project.card ?? project.cover.src) && !(im.w && im.h && im.w / im.h > 2.2));
     if (hit) return hit;
   }
   return project.cover;
@@ -28,8 +28,11 @@ function altImage(project: Project): { src: string; alt: string } {
 export default function ProjectCard({ project, className, aspect = 'aspect-square', priority }: Props) {
   const root = useRef<HTMLAnchorElement>(null);
   const clip = useRef<HTMLDivElement>(null);
+  const flood = useRef<HTMLDivElement>(null);
   const lens = useRef<HTMLDivElement>(null);
-  const pos = useRef({ x: 0, y: 0, r: 0 });
+  // flood = colour wave (circle centred where the pointer entered/left), lens = second image (circle at the pointer)
+  const s = useRef({ fx: 0, fy: 0, fr: 0, lx: 0, ly: 0, lr: 0, w: 0, h: 0 });
+  const tl = useRef<gsap.core.Timeline | null>(null);
   const alt = altImage(project);
 
   useGSAP(() => {
@@ -54,29 +57,63 @@ export default function ProjectCard({ project, className, aspect = 'aspect-squar
     });
   }, root);
 
-  const draw = () => {
-    const { x, y, r } = pos.current;
-    if (lens.current) lens.current.style.clipPath = `circle(${r}px at ${x}px ${y}px)`;
+  const drawFlood = () => {
+    const { fx, fy, fr } = s.current;
+    if (flood.current) flood.current.style.clipPath = `circle(${fr}px at ${fx}px ${fy}px)`;
+  };
+  const drawLens = () => {
+    const { lx, ly, lr } = s.current;
+    if (lens.current) lens.current.style.clipPath = `circle(${lr}px at ${lx}px ${ly}px)`;
   };
   const local = (e: React.PointerEvent) => {
     const r = clip.current!.getBoundingClientRect();
-    return { x: e.clientX - r.left, y: e.clientY - r.top, w: r.width };
+    const x = Math.min(r.width, Math.max(0, e.clientX - r.left));
+    const y = Math.min(r.height, Math.max(0, e.clientY - r.top));
+    return { x, y, w: r.width, h: r.height };
   };
-  // Cursor lens: a circle of the project's second image spreads out from the pointer and follows it.
+
+  // In: an orange wave swells from the point the pointer entered and floods the card, then the second image opens up
+  // from the pointer through it. Out: the image closes up, then the wave drains back out toward the exit point.
   const enter = (e: React.PointerEvent) => {
     if (e.pointerType !== 'mouse' || prefersReducedMotion()) return;
     const p = local(e);
-    pos.current.x = p.x;
-    pos.current.y = p.y;
-    gsap.to(pos.current, { r: Math.max(110, p.w * 0.3), duration: 0.7, ease: 'power3.out', onUpdate: draw });
+    const st = s.current;
+    const cover = Math.hypot(p.w, p.h);
+    st.w = p.w;
+    st.h = p.h;
+    tl.current?.kill();
+    if (st.fr < 1) {
+      st.fx = p.x;
+      st.fy = p.y;
+    }
+    st.lx = p.x;
+    st.ly = p.y;
+    const t = gsap.timeline();
+    t.to(st, { fr: cover, duration: 0.8, ease: 'power2.inOut', onUpdate: drawFlood });
+    t.to(st, { lr: cover, duration: 1.1, ease: 'power3.out', onUpdate: drawLens }, '>-0.1');
+    tl.current = t;
   };
   const move = (e: React.PointerEvent) => {
-    if (e.pointerType !== 'mouse' || prefersReducedMotion()) return;
+    if (e.pointerType !== 'mouse') return;
     const p = local(e);
-    gsap.to(pos.current, { x: p.x, y: p.y, duration: 0.35, ease: 'power3.out', overwrite: 'auto', onUpdate: draw });
+    gsap.to(s.current, { lx: p.x, ly: p.y, duration: 0.7, ease: 'power3.out', overwrite: 'auto', onUpdate: drawLens });
   };
-  const leave = () => {
-    gsap.to(pos.current, { r: 0, duration: 0.45, ease: 'power3.in', onUpdate: draw });
+  const leave = (e: React.PointerEvent) => {
+    if (e.pointerType !== 'mouse') return;
+    const p = local(e);
+    const st = s.current;
+    tl.current?.kill();
+    const t = gsap.timeline();
+    t.to(st, { lr: 0, duration: 0.7, ease: 'power2.in', onUpdate: drawLens });
+    t.add(() => {
+      // once the wave covers the whole card it can drain toward wherever the pointer left
+      if (st.fr >= Math.hypot(st.w, st.h) * 0.98) {
+        st.fx = p.x;
+        st.fy = p.y;
+      }
+    });
+    t.to(st, { fr: 0, duration: 0.9, ease: 'power2.inOut', onUpdate: drawFlood });
+    tl.current = t;
   };
 
   const remember = () => {
@@ -112,10 +149,12 @@ export default function ProjectCard({ project, className, aspect = 'aspect-squar
           fill
           priority={priority}
           sizes="(min-width: 768px) 33vw, 100vw"
-          className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+          className="object-cover"
         />
-        <div ref={lens} aria-hidden className="pointer-events-none absolute inset-0" style={{ clipPath: 'circle(0px at 50% 50%)' }}>
-          <Image src={alt.src} alt="" fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover object-top" />
+        <div ref={flood} aria-hidden className="pointer-events-none absolute inset-0 bg-blueberry" style={{ clipPath: 'circle(0px at 50% 50%)' }}>
+          <div ref={lens} className="absolute inset-0" style={{ clipPath: 'circle(0px at 50% 50%)' }}>
+            <Image src={alt.src} alt="" fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover object-top" />
+          </div>
         </div>
       </div>
 
