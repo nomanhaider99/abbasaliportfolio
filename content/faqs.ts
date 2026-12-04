@@ -8,5 +8,5 @@ export const faqs: FAQ[] = [
   { q: 'Do you offer revisions?', a: 'Yes. Each package includes rounds of revisions so the final result is exactly right.' },
   { q: 'What files will I receive?', a: 'Everything you need: vector logo files, brand guidelines, source files, and exports for print and screen.' },
   { q: 'Can you work with my developer?', a: 'Absolutely. I hand off organised design files and am happy to support the build.' },
-  { q: 'Are you available right now?', a: 'Placeholder: update availability here. Use the contact form to check current openings.' },
+  { q: 'Are you available right now?', a: 'Availability changes from month to month. Contact us to check current openings and get a start date for your project.' },
 ];

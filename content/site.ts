@@ -2,7 +2,7 @@ export const site = {
   name: 'Abbas Ali',
   wordmark: 'ABBAS ALI',
   url: process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000',
-  email: 'hello@abbasali.design', // placeholder
+  email: 'abbasithedesigner@gmail.com',
   tagline: 'Designs that stick.',
   description:
     'Abbas Ali is a designer crafting logos, brand identities, graphics, websites and apps.',
@@ -10,10 +10,9 @@ export const site = {
   location: 'Karachi, PK', // from Behance profile
   timeZone: 'Asia/Karachi', // placeholder
   socials: [
-    { label: 'Behance', href: 'https://www.behance.net/abbasahmed16' },
-    { label: 'Dribbble', href: 'https://dribbble.com/' },
-    { label: 'Instagram', href: 'https://instagram.com/' },
-    { label: 'LinkedIn', href: 'https://linkedin.com/' },
+    { label: 'LinkedIn', href: 'https://linkedin.com/' }, // placeholder: add the profile URL
+    { label: 'WhatsApp', href: 'https://wa.me/923172866765' },
+    { label: 'Mail', href: 'mailto:abbasithedesigner@gmail.com' },
   ],
   nav: [
     { label: 'Work', href: '/work' },

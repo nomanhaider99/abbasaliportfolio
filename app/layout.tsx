@@ -5,7 +5,6 @@ import { site } from '@/content/site';
 import SmoothScroll from '@/components/layout/SmoothScroll';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
-import Cursor from '@/components/layout/Cursor';
 import ScrollProgress from '@/components/layout/ScrollProgress';
 import Preloader from '@/components/layout/Preloader';
 import PageTransition from '@/components/layout/PageTransition';
@@ -39,7 +38,7 @@ const personLd = {
   jobTitle: 'Designer',
   url: site.url,
   email: site.email,
-  sameAs: site.socials.map((s) => s.href),
+  sameAs: site.socials.map((s) => s.href).filter((h) => h.startsWith('http')),
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -58,7 +57,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </a>
         <Preloader />
         <SmoothScroll>
-          <Cursor />
           <ScrollProgress />
           <Header />
           <PageTransition>

@@ -161,7 +161,7 @@ export default function Hero() {
               <SplitText text="STICK." waitForPreloader onScroll={false} delay={0.5} interactive />
             </Marked>
             <Tag className="right-[4%] top-[44%] md:right-[10%] md:top-[34%]" rot={5}>
-              No funny business
+              Web &amp; App
             </Tag>
           </span>
         </h1>
