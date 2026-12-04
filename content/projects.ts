@@ -52,6 +52,22 @@ const ld = (n: number, alt: string, h: number): Img => ({
   h,
 });
 
+/** FreshMart artwork: 1800px wide JPEGs, `h` is the exported height. */
+const fm = (n: number, alt: string, h: number): Img => ({
+  src: `/work/freshmart/${String(n).padStart(2, '0')}.jpg`,
+  alt,
+  w: 1800,
+  h,
+});
+
+/** Vesper artwork: 1800px wide JPEGs, `h` is the exported height. */
+const vs = (n: number, alt: string, h: number): Img => ({
+  src: `/work/vesper/${String(n).padStart(2, '0')}.jpg`,
+  alt,
+  w: 1800,
+  h,
+});
+
 export const projects: Project[] = [
   {
     slug: 'zyla-gummy-supplement-branding',
@@ -388,6 +404,128 @@ export const projects: Project[] = [
       { type: 'full', image: pk(14, 2042, 'Parker mobile website screens') },
       { type: 'full', image: pk(15, 2983, 'Parker services and project gallery') },
       { type: 'full', image: pk(16, 1543, 'Parker professional heating and cooling solutions') },
+    ],
+  },
+  {
+    slug: 'freshmart-grocery-branding-ecommerce-design',
+    title: 'FreshMart',
+    category: 'Grocery Retail & E-commerce',
+    client: 'FreshMart',
+    year: '2026',
+    role: 'Brand identity, packaging and e-commerce UI/UX',
+    services: ['Brand Identity', 'Logo Design', 'Visual Identity', 'E-commerce Website Design', 'Mobile UI/UX', 'Packaging Design', 'Art Direction', 'Social Media Design'],
+    tags: ['Brand Identity', 'Logo Design', 'Visual Identity', 'E-commerce Website Design', 'Mobile UI/UX', 'Packaging Design', 'Art Direction', 'Social Media Design'],
+    featured: true,
+    icon: '/work/freshmart/icon.png',
+    card: '/work/freshmart/card.jpg',
+    seo: {
+      title: 'FreshMart | Grocery Branding & E-commerce UI/UX Design',
+      description:
+        'Explore FreshMart’s grocery branding, featuring a fresh visual identity, e-commerce website, mobile shopping UI/UX and branded delivery experiences.',
+    },
+    intro:
+      'Branding and e-commerce design for a contemporary online grocery: an expressive serif wordmark, a deep green and warm orange palette, and a shopping experience built around freshness.',
+    cover: { src: '/work/freshmart/01.jpg', alt: 'FreshMart grocery e-commerce website on a laptop surrounded by fresh vegetables' },
+    story: [
+      {
+        heading: 'The Context',
+        paragraphs: [
+          'FreshMart is a contemporary online grocery brand built around freshness, convenience and everyday essentials. The brand combines the familiar experience of shopping at a local market with the accessibility of digital commerce, making fresh produce and household groceries easier to discover and purchase.',
+          'The branding challenge was to create a distinctive visual identity that communicates freshness, quality and reliability while delivering a seamless online grocery shopping experience. The brand needed to feel approachable, modern and consistent across physical and digital touchpoints.',
+        ],
+      },
+      {
+        heading: 'The Solution',
+        paragraphs: [
+          'A distinctive wordmark combining expressive serif lettering with handwritten typography establishes FreshMart’s friendly and recognisable brand personality. A vibrant colour palette of deep green, fresh lime, warm orange and soft white reflects natural ingredients, freshness and everyday energy. Neue Montreal typography complements the identity with a clean, contemporary aesthetic.',
+          'The grocery e-commerce website and mobile UI/UX design focus on intuitive product discovery, organised categories, detailed product pages, streamlined checkout and order tracking. Carefully structured user flows, responsive layouts and engaging product photography create a cohesive digital shopping experience.',
+          'The visual identity extends across grocery bags, delivery vehicles, staff uniforms, promotional campaigns, social media graphics and branded merchandise, connecting the convenience of online grocery shopping with the authentic experience of a fresh local market.',
+        ],
+      },
+    ],
+    blocks: [
+      { type: 'full', image: fm(2, 'A fresher way to shop everyday essentials', 1212) },
+      { type: 'full', image: fm(3, 'Shop, order, track: FreshMart shopping flow', 1016) },
+      { type: 'full', image: fm(4, 'Local. Fresh. Daily. FreshMart brand statement', 1794) },
+      { type: 'full', image: fm(5, 'FreshMart logo construction and colour variants', 1322) },
+      { type: 'full', image: fm(6, 'Neue Montreal typography and FreshMart colour palette', 1875) },
+      { type: 'full', image: fm(7, 'FreshMart website and mobile app on a green gradient', 1588) },
+      { type: 'long', image: fm(8, 'Rethinking the everyday grocery experience: tablet and phone screens', 2928) },
+      { type: 'full', image: fm(9, 'FreshMart checkout screen on a desktop monitor', 1242) },
+      { type: 'full', image: fm(10, 'FreshMart grocery bags and delivery van', 2086) },
+      { type: 'full', image: fm(11, 'Problem and solution: a grocery website designed for everyday convenience', 1626) },
+      { type: 'full', image: fm(12, 'FreshMart mobile shopping app held in hand', 1335) },
+      { type: 'full', image: fm(13, 'FreshMart About Us page on a laptop', 1900) },
+      { type: 'full', image: fm(14, 'FreshMart user flow diagram', 1279) },
+      { type: 'long', image: fm(15, 'FreshMart mobile and tablet product screens', 3377) },
+      { type: 'full', image: fm(16, 'FreshMart interface concept on deep green', 1437) },
+      { type: 'full', image: fm(17, 'FreshMart add to cart and daily essentials UI cards', 1320) },
+      { type: 'full', image: fm(18, 'FreshMart product page on a tablet', 1381) },
+      { type: 'full', image: fm(19, 'Fresh every single day: FreshMart market campaign', 1169) },
+      { type: 'full', image: fm(20, 'FreshMart website and app UI collage', 1337) },
+      { type: 'full', image: fm(21, 'FreshMart layout foundations', 1525) },
+      { type: 'full', image: fm(22, 'Fresh from the farm: FreshMart grocery poster', 1195) },
+      { type: 'long', image: fm(23, 'FreshMart mobile screens: your daily market, all in one place', 3456) },
+      { type: 'full', image: fm(24, 'FreshMart social media campaign graphics', 1478) },
+      { type: 'full', image: fm(25, 'FreshMart grocery delivery at the door', 1005) },
+      { type: 'full', image: fm(26, 'Thanks for scrolling along: FreshMart closing graphic', 1201) },
+    ],
+  },
+  {
+    slug: 'vesper-hospitality-branding-saas-ui-ux',
+    title: 'Vesper',
+    category: 'Hospitality, Sleep Technology & SaaS',
+    client: 'Vesper',
+    year: '2026',
+    role: 'Brand identity, app and SaaS dashboard UI/UX',
+    services: ['Brand Identity', 'Logo Design', 'Visual Identity', 'Hospitality App UI/UX', 'SaaS Dashboard Design', 'Product Design', 'Design System', 'Art Direction'],
+    tags: ['Brand Identity', 'Logo Design', 'Visual Identity', 'Hospitality App UI/UX', 'SaaS Dashboard Design', 'Product Design', 'Design System', 'Art Direction'],
+    featured: true,
+    icon: '/work/vesper/icon.png',
+    card: '/work/vesper/card.jpg',
+    seo: {
+      title: 'Vesper | Hospitality Branding & SaaS UI/UX Design',
+      description:
+        'Explore Vesper’s hospitality branding, featuring a premium visual identity, personalised sleep app, hotel management dashboard and seamless guest experience.',
+    },
+    intro:
+      'Branding and product design for a hospitality technology concept that turns room service into a personalised sleep experience, with a guest app and a hotel dashboard.',
+    cover: { src: '/work/vesper/01.jpg', alt: 'Vesper: room service for sleep, with the guest app and illuminated windows on midnight blue' },
+    story: [
+      {
+        heading: 'The Context',
+        paragraphs: [
+          'Vesper is a hospitality technology concept that reimagines room service through personalised sleep experiences. Built around the idea of a better night’s sleep, the platform connects hotel guests with curated nighttime amenities, relaxation services and personalised morning offers.',
+          'The branding challenge was to balance the warmth and sophistication of premium hospitality with the functionality of a digital sleep platform. The experience needed to feel calming and effortless for guests while providing hotel operators with meaningful business insights and additional revenue opportunities.',
+        ],
+      },
+      {
+        heading: 'The Solution',
+        paragraphs: [
+          'A minimalist logo, refined Outfit typography and a sophisticated colour palette of midnight blue, soft periwinkle, warm amber and linen white establish Vesper’s distinctive brand identity. Illuminated window graphics and evening-inspired gradients create a visual language that captures the transition from night to morning.',
+          'The hospitality app UI/UX design introduces a seamless guest journey from check-in to checkout. Digital room keys, personalised sleep menus, relaxation options, sleep summaries and late-checkout offers are presented through intuitive, thoughtfully structured mobile interfaces.',
+          'The hotel management dashboard concept brings together guest engagement, room activity, service orders and revenue analytics within a unified SaaS experience. The visual identity extends across hotel key cards, bedside menus, printed collateral and digital touchpoints, creating a cohesive connection between physical hospitality and digital innovation.',
+        ],
+      },
+    ],
+    blocks: [
+      { type: 'full', image: vs(2, 'Vesper is room service for sleep: order a better night, and the hotel earns from every one', 900) },
+      { type: 'full', image: vs(3, 'Hotels sell the room. Guests came for the night.', 1118) },
+      { type: 'full', image: vs(4, 'Vesper logo, colour palette and Outfit typography', 1288) },
+      { type: 'full', image: vs(5, 'One stay, five places to grow', 1326) },
+      { type: 'full', image: vs(6, 'The room key opens the app: NFC key card and guest app', 1478) },
+      { type: 'full', image: vs(7, 'The room does the acquisition: key sleeve, key card, bedside card and paper menu', 1388) },
+      { type: 'full', image: vs(8, 'From check-in to checkout: the Vesper guest journey', 1388) },
+      { type: 'full', image: vs(9, 'Take the paint away: Vesper app wireframes', 1473) },
+      { type: 'full', image: vs(10, 'Every hotel gets its own evening: illustrated window scenes', 1337) },
+      { type: 'full', image: vs(11, 'Opened with the room card: Vesper app in real rooms', 1284) },
+      { type: 'full', image: vs(12, 'Every line is a sale: the Vesper sleep menu', 1308) },
+      { type: 'full', image: vs(13, 'The best moment to sell a late checkout', 1287) },
+      { type: 'full', image: vs(14, 'Free to open, paid when the night gets better', 1105) },
+      { type: 'full', image: vs(15, 'Vesper guest app screens', 1283) },
+      { type: 'full', image: vs(16, 'One product, two customers: guest app and hotel dashboard', 1310) },
+      { type: 'full', image: vs(17, 'The whole hotel at a glance: Vesper dashboard on a laptop', 1351) },
+      { type: 'full', image: vs(18, '12 weeks, 6 hotels, 68 of 100 windows lit: the pilot bill', 1517) },
     ],
   },
 ];
