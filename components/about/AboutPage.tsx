@@ -34,6 +34,76 @@ function ToolIcon({ name }: { name: string }) {
     </svg>
   );
 }
+/** Tool pill: floats idly, leans toward the pointer, floods orange from wherever the pointer enters, pops on click. */
+function ToolPill({ name, index }: { name: string; index: number }) {
+  const item = useRef<HTMLLIElement>(null);
+  const pill = useRef<HTMLDivElement>(null);
+  const icon = useRef<HTMLSpanElement>(null);
+
+  useGSAP(() => {
+    if (prefersReducedMotion()) return;
+    gsap.to(item.current, {
+      y: index % 2 ? 8 : -8,
+      duration: 2.4 + index * 0.5,
+      yoyo: true,
+      repeat: -1,
+      ease: 'sine.inOut',
+    });
+  }, item);
+
+  const move = (e: React.PointerEvent) => {
+    const el = pill.current;
+    if (!el || e.pointerType !== 'mouse' || prefersReducedMotion()) return;
+    const r = el.getBoundingClientRect();
+    const dx = e.clientX - (r.left + r.width / 2);
+    const dy = e.clientY - (r.top + r.height / 2);
+    el.style.setProperty('--mx', `${e.clientX - r.left}px`);
+    el.style.setProperty('--my', `${e.clientY - r.top}px`);
+    gsap.to(el, { x: dx * 0.18, y: dy * 0.3, rotate: dx * 0.03, duration: 0.5, ease: 'power3.out', overwrite: 'auto' });
+  };
+  const enter = (e: React.PointerEvent) => {
+    const el = pill.current;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    el.style.setProperty('--mx', `${e.clientX - r.left}px`);
+    el.style.setProperty('--my', `${e.clientY - r.top}px`);
+  };
+  const leave = () => {
+    if (pill.current) gsap.to(pill.current, { x: 0, y: 0, rotate: 0, duration: 1, ease: 'elastic.out(1,0.4)', overwrite: 'auto' });
+  };
+  const pop = () => {
+    if (prefersReducedMotion() || !icon.current) return;
+    gsap.fromTo(icon.current, { scale: 0.6 }, { scale: 1.25, duration: 0.7, ease: 'elastic.out(1,0.35)', overwrite: 'auto' });
+    gsap.fromTo(pill.current, { scale: 0.94 }, { scale: 1, duration: 0.6, ease: 'elastic.out(1,0.4)' });
+  };
+
+  return (
+    <li ref={item}>
+      <div
+        ref={pill}
+        onPointerEnter={enter}
+        onPointerMove={move}
+        onPointerLeave={leave}
+        onClick={pop}
+        className="group/tool relative cursor-pointer select-none overflow-hidden rounded-full border-2 border-cream transition-colors duration-300 hover:border-blueberry"
+      >
+        <span
+          aria-hidden
+          className="absolute inset-0 rounded-[inherit] bg-blueberry transition-[clip-path] duration-700 ease-[cubic-bezier(.22,1,.36,1)] [clip-path:circle(0px_at_var(--mx,50%)_var(--my,50%))] group-hover/tool:[clip-path:circle(160%_at_var(--mx,50%)_var(--my,50%))]"
+        />
+        <span className="relative z-10 flex items-center gap-4 py-3 pl-4 pr-7 md:gap-5 md:py-4 md:pl-5 md:pr-10">
+          <span
+            ref={icon}
+            className="flex h-12 w-12 shrink-0 items-center justify-center transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] group-hover/tool:rotate-[360deg] group-hover/tool:scale-110 md:h-16 md:w-16"
+          >
+            <ToolIcon name={name} />
+          </span>
+          <span className="font-display text-xl font-bold uppercase md:text-3xl">{name}</span>
+        </span>
+      </div>
+    </li>
+  );
+}
 export default function AboutPage() {
   const portrait = useRef<HTMLDivElement>(null);
   const timeline = useRef<HTMLOListElement>(null);
@@ -118,31 +188,16 @@ export default function AboutPage() {
       </section>
 
       <section className="inverted bg-ink py-16 text-cream md:py-32" aria-labelledby="tools">
-        <div className="container-x">
+        <div className="container-x text-center">
           <h2 id="tools" className="display mb-8 text-big md:mb-12">
             Tools
           </h2>
-          <ul className="flex flex-wrap gap-4 md:gap-6">
-            {site.about.tools.map((name) => (
-              <li
-                key={name}
-                className="group/tool relative overflow-hidden rounded-full border-2 border-cream transition-colors duration-300 hover:border-blueberry"
-              >
-                <span
-                  aria-hidden
-                  className="absolute inset-0 translate-y-[101%] rounded-[inherit] bg-blueberry transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover/tool:translate-y-0"
-                />
-                <span className="relative z-10 flex items-center gap-4 py-3 pl-4 pr-7 md:gap-5 md:py-4 md:pl-5 md:pr-10">
-                  <span className="flex h-12 w-12 shrink-0 items-center justify-center transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] group-hover/tool:rotate-[360deg] group-hover/tool:scale-110 md:h-16 md:w-16">
-                    <ToolIcon name={name} />
-                  </span>
-                  <span className="font-display text-xl font-bold uppercase md:text-3xl">{name}</span>
-                </span>
-              </li>
+          <ul className="flex flex-wrap justify-center gap-4 md:gap-6">
+            {site.about.tools.map((name, i) => (
+              <ToolPill key={name} name={name} index={i} />
             ))}
           </ul>
-        </div>
-      </section>
+        </div>      </section>
       <section className="container-x py-16 md:py-32" aria-labelledby="about-services">
         <h2 id="about-services" className="display mb-10 text-huge">
           Services
