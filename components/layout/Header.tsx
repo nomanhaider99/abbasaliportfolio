@@ -10,7 +10,13 @@ import Button from '@/components/ui/Button';
 const ZIGZAG = Array.from({ length: 16 }, (_, i) => `${i === 0 ? 'M' : 'L'} ${-6 + i * 7.5} ${i % 2 ? 44 : -4}`).join(' ');
 import { cn } from '@/lib/utils';
 
-const DARK_HERO = ['lunda-padel-branding-sports-ui-ux'];
+const DARK_HERO = [
+  'lunda-padel-branding-sports-ui-ux',
+  'xenora-fintech-branding-ui-ux-design',
+  'fitco-fitness-branding-visual-identity',
+  'freshmart-grocery-branding-ecommerce-design',
+  'vesper-hospitality-branding-saas-ui-ux',
+];
 
 /** Slim three-part header: nav left, wordmark centre, CTA right. */
 export default function Header() {
